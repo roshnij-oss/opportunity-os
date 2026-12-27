@@ -1,0 +1,63 @@
+name: daily-refresh
+# FIRST REAL TEST: manual runs only. Re-enable the schedule below only after a manual run has been inspected and succeeded.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "30 1 * * *"
+concurrency: {group: refresh, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  refresh-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Unit tests
+        run: python -m unittest discover -s pipeline -p "test_*.py" -v
+      - name: Source check
+        id: refresh
+        run: |
+          set +e
+          python pipeline/refresh.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Discovery (new candidates only; never publishes)
+        id: discover
+        run: |
+          set +e
+          python pipeline/discover.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Validate data and build site
+        run: python build.py
+      - name: Commit data and logs
+        run: |
+          git config user.name "refresh-bot"; git config user.email "refresh-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No data changes"; else git commit -m "Source check $(date -u +%F)"; git pull --rebase origin "${{ github.ref_name }}"; git push origin "HEAD:${{ github.ref_name }}"; fi
+      - name: Summary
+        run: |
+          c="${{ steps.refresh.outputs.code }}"
+          case "$c" in 0) m="all sources reachable";; 1) m="SOME sources failed (shown as unreachable on the site)";; 2) m="EVERY source failed";; *) m="unexpected error";; esac
+          echo "### Discovery exit code: ${{ steps.discover.outputs.code }} (0 ok or no sources enabled, 1 some failed, 2 all failed, 3 error)" >> "$GITHUB_STEP_SUMMARY"
+          { echo "### Source check: $m"; echo "Site built: yes (not deployed by this job)"; echo "Deployment: see the deploy job. It only runs when repository variable ENABLE_DEPLOY is true."; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: site, path: dist}
+      - name: Fail the run when every source failed
+        if: steps.refresh.outputs.code == '2' || steps.refresh.outputs.code == '3' || steps.discover.outputs.code == '2' || steps.discover.outputs.code == '3'
+        run: exit 1
+  deploy:
+    needs: refresh-and-build
+    if: vars.ENABLE_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write, contents: read}
+    environment: {name: github-pages, url: "${{ steps.deployment.outputs.page_url }}"}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: site, path: site}
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Report deployment
+        run: echo "Deployed to ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"

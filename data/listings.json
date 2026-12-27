@@ -1,0 +1,158 @@
+[
+ {
+  "id": "github-student-pack",
+  "title": "GitHub Student Developer Pack",
+  "category": "Freebies & benefits",
+  "subcategory": "Free student software",
+  "organiser": "GitHub Education",
+  "source_name": "GitHub Education: students",
+  "source_url": "https://github.com/education/students",
+  "official_url": "https://education.github.com/pack",
+  "description": "A bundle of developer tools and partner offers that GitHub makes free for verified students.",
+  "eligibility": [
+   "Student aged 13 or older",
+   "Enrolled in a degree or diploma-granting course of study",
+   "Student status verified through GitHub Education"
+  ],
+  "age_note": "13 or older",
+  "country_scope": "Stated as available regardless of location",
+  "mode": "Online",
+  "deadline": null,
+  "opens": null,
+  "cost": "free",
+  "cost_note": "GitHub describes the pack as free for verified students.",
+  "funding_note": "Not a funding programme. It gives free access to tools.",
+  "rewards_note": "Partner offers vary. Some are time-limited (for example a few months or a year) and some have their own age or location conditions (for example the Azure credit is stated for students aged 18+). GitHub says it does not control third-party offers or their terms.",
+  "certificate": "not_stated",
+  "last_verified": "2026-12-22",
+  "verification": "verified",
+  "needs_review": false,
+  "notes": "Checked against GitHub's own education pages. Offer details on the pack page were re-read on 2026-12-26. Eligibility rules on GitHub's students page were not re-checked then. Partner offers change, so read each offer's terms.",
+  "documents": [
+   "Proof of student status, as GitHub's verification page requests"
+  ],
+  "skills": [],
+  "tasks": [
+   "Check you are a student aged 13+ in a degree or diploma course|0",
+   "Collect the proof of student status GitHub asks for|0",
+   "Apply on the official GitHub Education page only|0",
+   "Read each partner offer's own terms before you claim it|0"
+  ],
+  "watch": {
+   "url": "https://education.github.com/pack"
+  },
+  "check": {},
+  "verified_by": "manual research of official pages on 2026-12-22 (the owner should re-check before relying on it)",
+  "deadline_type": "unknown",
+  "country": [
+   "ANY"
+  ],
+  "education_levels": [
+   "degree",
+   "diploma"
+  ],
+  "age_min": 13,
+  "benefits": []
+ },
+ {
+  "id": "gsoc-2027",
+  "title": "Google Summer of Code 2027 (contributor applications)",
+  "category": "Student resources",
+  "subcategory": "Open-source programme",
+  "organiser": "Google Open Source",
+  "source_name": "GSoC 2027 official flyer (Google)",
+  "source_url": "https://developers.google.com/open-source/gsoc/resources/downloads/GSoC2027Flyer.pdf",
+  "official_url": "https://developers.google.com/open-source/gsoc/timeline",
+  "description": "An online programme where contributors work on open-source projects with mentoring organisations.",
+  "eligibility": [
+   "18 or older when you register",
+   "A student, or a beginner to open source (2 years or less)",
+   "Country and work-eligibility rules apply, so read the official rules"
+  ],
+  "age_note": "18 or older at registration",
+  "country_scope": "Read the official rules for country restrictions",
+  "mode": "Online",
+  "deadline": "2027-03-30",
+  "opens": "2027-03-15",
+  "cost": "not_stated",
+  "cost_note": "No fee is stated on the official pages checked.",
+  "funding_note": "Not confirmed for 2027 on the pages checked. Read the official stipend rules before applying.",
+  "rewards_note": "Not stated",
+  "certificate": "not_stated",
+  "last_verified": "2026-12-26",
+  "verification": "verified",
+  "needs_review": false,
+  "notes": "Dates come from Google's 2027 timeline page (last updated 2026-12-09 UTC): contributor applications open 15 March 2027 at 18:00 UTC and close 30 March 2027 at 18:00 UTC (23:30 IST). The summary box on that same page shows different dates (18 March to 2 April), which disagree with its own detailed 2027 timeline, so recheck before relying on either.",
+  "documents": [],
+  "skills": [
+   "A programming language an organisation uses",
+   "Git"
+  ],
+  "tasks": [
+   "Read the official timeline, rules and FAQ|85",
+   "Shortlist organisations that use a language you know|75",
+   "Make a first small contribution and talk to a mentor|60",
+   "Draft a proposal with goals, method and a weekly timeline|35",
+   "Submit before the window closes|3"
+  ],
+  "watch": {
+   "url": "https://developers.google.com/open-source/gsoc/timeline"
+  },
+  "check": {},
+  "verified_by": "assistant-assisted re-check of the GSoC timeline page on 2026-12-26 (dates only; eligibility and stipend rules were not re-checked). The owner should re-check before relying on it.",
+  "deadline_type": "fixed",
+  "country": [
+   "unknown"
+  ],
+  "education_levels": null,
+  "age_min": 18,
+  "benefits": []
+ },
+ {
+  "id": "nsp-csss-2026",
+  "title": "PM-USP Central Sector Scheme of Scholarship (CSSS), student applications",
+  "category": "Government & financial",
+  "subcategory": "Scholarship",
+  "organiser": "National Scholarship Portal, Government of India",
+  "source_name": "NSP announcements",
+  "source_url": "https://scholarships.gov.in/ViewMoreAnnouncement",
+  "official_url": "https://scholarships.gov.in",
+  "description": "A government scholarship scheme for college and university students, applied for on the National Scholarship Portal.",
+  "eligibility": [
+   "Scheme-specific rules apply. Read the official guidelines on NSP",
+   "One-Time Registration (OTR) on NSP is needed to apply",
+   "NSP says that from AY 2026-27 a student may apply for one merit-based scheme and one or more welfare-based schemes, as per each scheme's eligibility"
+  ],
+  "age_note": null,
+  "country_scope": "India",
+  "mode": "Online",
+  "deadline": "2026-12-31",
+  "opens": null,
+  "cost": "not_stated",
+  "cost_note": "No fee is stated for applying on NSP itself. NSP says that if you use a Common Service Centre, the total charge for registration and filing is Rs 30 per candidate.",
+  "funding_note": "Amounts depend on the scheme. See NSP.",
+  "rewards_note": "Not stated",
+  "certificate": "not_stated",
+  "last_verified": "2026-12-26",
+  "verification": "verified",
+  "needs_review": false,
+  "notes": "NSP's student announcements page (marked 'Last update on November 2026') says the last date for fresh student applications is 31-12-2026. For renewals the student deadline is also 31-12-2026, with institute verification by 15-01-2027 and L2 verification by 31-01-2027. An earlier announcement we recorded said 30-11-2026, so the date was extended and may change again. Enter Aadhaar details only on NSP's official site or app, never anywhere else, including OPPORTUNITY OS.",
+  "documents": [
+   "Aadhaar or Aadhaar Enrolment ID (EID) is used to generate the OTR number, and NSP mentions face authentication"
+  ],
+  "skills": [],
+  "tasks": [],
+  "watch": {
+   "url": "https://scholarships.gov.in/ViewMoreAnnouncement"
+  },
+  "check": {},
+  "verified_by": "assistant-assisted re-check of the NSP student announcements page on 2026-12-26 (deadline, OTR, Common Service Centre fee). The owner should re-check before relying on it.",
+  "deadline_type": "fixed",
+  "country": [
+   "IN"
+  ],
+  "education_levels": null,
+  "age_min": null,
+  "benefits": []
+ }
+]

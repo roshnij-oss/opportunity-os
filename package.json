@@ -1,0 +1,1 @@
+{"name":"opportunity-os","private":true,"scripts":{"test:e2e":"node tests/e2e.js"},"devDependencies":{"playwright":"^1.50.0"}}
