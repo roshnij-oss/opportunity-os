@@ -26,7 +26,7 @@
   "certificate": "not_stated",
   "last_verified": "2026-12-22",
   "verification": "verified",
-  "needs_review": false,
+  "needs_review": true,
   "notes": "Checked against GitHub's own education pages. Offer details on the pack page were re-read on 2026-12-26. Eligibility rules on GitHub's students page were not re-checked then. Partner offers change, so read each offer's terms.",
   "documents": [
    "Proof of student status, as GitHub's verification page requests"
@@ -42,12 +42,13 @@
    "url": "https://education.github.com/pack"
   },
   "check": {
-   "last_attempt": "2026-12-29T17:00:32+00:00",
+   "last_attempt": "2026-12-29T17:13:22+00:00",
    "result": "ok",
-   "last_success": "2026-12-29T17:00:32+00:00",
+   "last_success": "2026-12-29T17:13:22+00:00",
    "failures": 0,
    "error": null,
-   "content_hash": "ad437ccfd15c31ed94ceb866cc0b31d90d41ebeeb8fbc9380e2e0342f9ae3eed"
+   "content_hash": "d20c8ec89ba74a95677844930d1ff1925cf839950d9c8834661406ddba2b5eb1",
+   "changed_at": "2026-12-29T17:13:22+00:00"
   },
   "verified_by": "manual research of official pages on 2026-12-22 (the owner should re-check before relying on it)",
   "deadline_type": "unknown",
@@ -107,12 +108,13 @@
    "url": "https://developers.google.com/open-source/gsoc/timeline"
   },
   "check": {
-   "last_attempt": "2026-12-29T17:00:32+00:00",
+   "last_attempt": "2026-12-29T17:13:22+00:00",
    "result": "ok",
-   "last_success": "2026-12-29T17:00:32+00:00",
+   "last_success": "2026-12-29T17:13:22+00:00",
    "failures": 0,
    "error": null,
-   "content_hash": "bfd07edd557474549b5ccc7da47819a9d1132903d6fe6e2c6aa1098fcec04989"
+   "content_hash": "bfd07edd557474549b5ccc7da47819a9d1132903d6fe6e2c6aa1098fcec04989",
+   "last_unchanged_at": "2026-12-29T17:13:22+00:00"
   },
   "verified_by": "assistant-assisted re-check of the GSoC timeline page on 2026-12-26 (dates only; eligibility and stipend rules were not re-checked). The owner should re-check before relying on it.",
   "deadline_type": "fixed",
@@ -162,12 +164,13 @@
    "url": "https://scholarships.gov.in/ViewMoreAnnouncement"
   },
   "check": {
-   "last_attempt": "2026-12-29T17:00:32+00:00",
+   "last_attempt": "2026-12-29T17:13:22+00:00",
    "result": "ok",
-   "last_success": "2026-12-29T17:00:32+00:00",
+   "last_success": "2026-12-29T17:13:22+00:00",
    "failures": 0,
    "error": null,
-   "content_hash": "9ab31a01ea6aae4baf43dce35e27cad254a2d14515b9ccb75dfc710c28f9faec"
+   "content_hash": "9ab31a01ea6aae4baf43dce35e27cad254a2d14515b9ccb75dfc710c28f9faec",
+   "last_unchanged_at": "2026-12-29T17:13:22+00:00"
   },
   "verified_by": "assistant-assisted re-check of the NSP student announcements page on 2026-12-26 (deadline, OTR, Common Service Centre fee). The owner should re-check before relying on it.",
   "deadline_type": "fixed",
@@ -196,10 +199,10 @@
   "verified_by": "person: project-owner (reviewed from candidate bb4b86b377dc)",
   "needs_review": false,
   "check": {
-   "last_attempt": "2026-12-29T17:00:32+00:00",
+   "last_attempt": "2026-12-29T17:13:22+00:00",
    "result": "unreachable",
    "error": "URLError: <urlopen error timed out>",
-   "failures": 1
+   "failures": 2
   },
   "subcategory": "AI and machine learning hackathon",
   "official_url": "https://nsmindia.in/human-resource-development/nsm-ai-science-hackathon-2027/",
