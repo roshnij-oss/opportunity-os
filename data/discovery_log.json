@@ -1,0 +1,62 @@
+{
+ "run_at": "2026-12-29T17:01:09+00:00",
+ "summary": {
+  "sources_registered": 5,
+  "sources_in_this_run": 5,
+  "eligible_to_run": 0,
+  "due_this_run": 0,
+  "source_url_requested": 0,
+  "fetch_succeeded": 0,
+  "fetch_failed": 0,
+  "parse_failed": 0,
+  "fetched_with_new_candidates": 0,
+  "fetched_zero_new_candidates": 0,
+  "new_candidates": 0,
+  "skipped": {
+   "skipped_manual": 4,
+   "skipped_disabled": 1,
+   "skipped_permission_unreviewed": 0,
+   "skipped_permission_denied": 0,
+   "skipped_not_due": 0
+  }
+ },
+ "results": [
+  {
+   "source": "codeforces-contests",
+   "name": "Codeforces: upcoming contests (official API)",
+   "outcome": "skipped_disabled",
+   "requested": false,
+   "reason": "enabled is false"
+  },
+  {
+   "source": "nsp-announcements",
+   "name": "National Scholarship Portal: student announcements",
+   "outcome": "skipped_manual",
+   "requested": false,
+   "reason": "manual source: a person checks it, it is never fetched"
+  },
+  {
+   "source": "gsoc-timeline",
+   "name": "Google Summer of Code: timeline",
+   "outcome": "skipped_manual",
+   "requested": false,
+   "reason": "manual source: a person checks it, it is never fetched"
+  },
+  {
+   "source": "github-education-pack",
+   "name": "GitHub Student Developer Pack: offers page",
+   "outcome": "skipped_manual",
+   "requested": false,
+   "reason": "manual source: a person checks it, it is never fetched"
+  },
+  {
+   "source": "nsm-events",
+   "name": "National Supercomputing Mission: events and hackathons",
+   "outcome": "skipped_manual",
+   "requested": false,
+   "reason": "manual source: a person checks it, it is never fetched"
+  }
+ ],
+ "listings_past_deadline": [],
+ "note": "discovery never modifies listings.json"
+}

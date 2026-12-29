@@ -1,0 +1,25 @@
+{
+ "run_at": "2026-12-29T17:00:32+00:00",
+ "results": [
+  {
+   "id": "github-student-pack",
+   "result": "ok",
+   "needs_review": false
+  },
+  {
+   "id": "gsoc-2027",
+   "result": "ok",
+   "needs_review": false
+  },
+  {
+   "id": "nsp-csss-2026",
+   "result": "ok",
+   "needs_review": false
+  },
+  {
+   "id": "nsm-ai-for-science-hackathon-2027-bb4b86",
+   "result": "unreachable",
+   "error": "URLError: <urlopen error timed out>"
+  }
+ ]
+}

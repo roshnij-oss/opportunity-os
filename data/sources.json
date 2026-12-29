@@ -1,127 +1,127 @@
 {
-    "sources":  [
-                    {
-                        "id":  "codeforces-contests",
-                        "name":  "Codeforces: upcoming contests (official API)",
-                        "organisation":  "Codeforces",
-                        "official_url":  "https://codeforces.com",
-                        "url":  "https://codeforces.com/api/contest.list",
-                        "categories":  [
-                                           "Competitions"
-                                       ],
-                        "country":  [
-                                        "ANY"
-                                    ],
-                        "india_eligibility":  "unknown",
-                        "method":  "json_api",
-                        "parser":  "codeforces_contests",
-                        "update_frequency":  "unknown",
-                        "check_frequency":  "daily",
-                        "rate_limit_seconds":  5,
-                        "enabled":  false,
-                        "automation_permitted":  "unreviewed",
-                        "terms_url":  "https://codeforces.com/apiHelp",
-                        "notes":  "Public API that returns contests as JSON. A Codeforces blog post quoting the API help says at most 1 request per 2 seconds, so we wait 5. Read the API help yourself before enabling. The parser keeps only upcoming contests. Never fetched live yet.",
-                        "status":  {
-                                       "health":  "disabled",
-                                       "last_outcome":  "skipped_disabled"
-                                   }
-                    },
-                    {
-                        "id":  "nsp-announcements",
-                        "name":  "National Scholarship Portal: student announcements",
-                        "organisation":  "National Scholarship Portal, Government of India",
-                        "official_url":  "https://scholarships.gov.in/student-announcements",
-                        "categories":  [
-                                           "Government \u0026 financial"
-                                       ],
-                        "country":  [
-                                        "IN"
-                                    ],
-                        "india_eligibility":  "yes",
-                        "method":  "manual",
-                        "update_frequency":  "unknown",
-                        "check_frequency":  "weekly",
-                        "enabled":  false,
-                        "automation_permitted":  "unreviewed",
-                        "terms_url":  "https://scholarships.gov.in/terms-conditions",
-                        "notes":  "No feed found. A person checks this page. Its deadlines have changed before (CSSS moved from 30-11-2026 to 31-12-2026).",
-                        "status":  {
-                                       "health":  "manual_only",
-                                       "last_outcome":  "skipped_manual"
-                                   }
-                    },
-                    {
-                        "id":  "gsoc-timeline",
-                        "name":  "Google Summer of Code: timeline",
-                        "organisation":  "Google Open Source",
-                        "official_url":  "https://developers.google.com/open-source/gsoc/timeline",
-                        "categories":  [
-                                           "Student resources"
-                                       ],
-                        "country":  [
-                                        "unknown"
-                                    ],
-                        "india_eligibility":  "unknown",
-                        "method":  "manual",
-                        "update_frequency":  "irregular",
-                        "check_frequency":  "monthly",
-                        "enabled":  false,
-                        "automation_permitted":  "unreviewed",
-                        "terms_url":  "https://developers.google.com/terms/site-terms",
-                        "notes":  "Dates can shift each year. The page\u0027s summary box disagreed with its detailed timeline on 2026-12-26, so a person should read the detailed timeline.",
-                        "status":  {
-                                       "health":  "manual_only",
-                                       "last_outcome":  "skipped_manual"
-                                   }
-                    },
-                    {
-                        "id":  "github-education-pack",
-                        "name":  "GitHub Student Developer Pack: offers page",
-                        "organisation":  "GitHub Education",
-                        "official_url":  "https://education.github.com/pack",
-                        "categories":  [
-                                           "Freebies \u0026 benefits"
-                                       ],
-                        "country":  [
-                                        "ANY"
-                                    ],
-                        "india_eligibility":  "unknown",
-                        "method":  "manual",
-                        "update_frequency":  "irregular",
-                        "check_frequency":  "monthly",
-                        "enabled":  false,
-                        "automation_permitted":  "unreviewed",
-                        "terms_url":  "https://github.com/site/terms",
-                        "notes":  "Partner offers on this page change over time. A person re-reads the page and each offer\u0027s terms.",
-                        "status":  {
-                                       "health":  "manual_only",
-                                       "last_outcome":  "skipped_manual"
-                                   }
-                    },
-                    {
-                        "id":  "nsm-events",
-                        "name":  "National Supercomputing Mission: events and hackathons",
-                        "organisation":  "National Supercomputing Mission, Government of India",
-                        "official_url":  "https://nsmindia.in",
-                        "categories":  [
-                                           "Competitions"
-                                       ],
-                        "country":  [
-                                        "IN"
-                                    ],
-                        "india_eligibility":  "yes",
-                        "method":  "manual",
-                        "update_frequency":  "irregular",
-                        "check_frequency":  "weekly",
-                        "enabled":  false,
-                        "automation_permitted":  "unreviewed",
-                        "terms_url":  "https://nsmindia.in/link-to-us/",
-                        "notes":  "Official events RSS: https://nsmindia.in/category/events/feed/. RSS and robots checks passed. Linking policy asks websites to inform NSM about links. Automated collection and content republication permission not confirmed. Keep manual until clarified.",
-                        "status":  {
-                                       "last_outcome":  "skipped_manual",
-                                       "health":  "manual_only"
-                                   }
-                    }
-                ]
+ "sources": [
+  {
+   "id": "codeforces-contests",
+   "name": "Codeforces: upcoming contests (official API)",
+   "organisation": "Codeforces",
+   "official_url": "https://codeforces.com",
+   "url": "https://codeforces.com/api/contest.list",
+   "categories": [
+    "Competitions"
+   ],
+   "country": [
+    "ANY"
+   ],
+   "india_eligibility": "unknown",
+   "method": "json_api",
+   "parser": "codeforces_contests",
+   "update_frequency": "unknown",
+   "check_frequency": "daily",
+   "rate_limit_seconds": 5,
+   "enabled": false,
+   "automation_permitted": "unreviewed",
+   "terms_url": "https://codeforces.com/apiHelp",
+   "notes": "Public API that returns contests as JSON. A Codeforces blog post quoting the API help says at most 1 request per 2 seconds, so we wait 5. Read the API help yourself before enabling. The parser keeps only upcoming contests. Never fetched live yet.",
+   "status": {
+    "health": "disabled",
+    "last_outcome": "skipped_disabled"
+   }
+  },
+  {
+   "id": "nsp-announcements",
+   "name": "National Scholarship Portal: student announcements",
+   "organisation": "National Scholarship Portal, Government of India",
+   "official_url": "https://scholarships.gov.in/student-announcements",
+   "categories": [
+    "Government & financial"
+   ],
+   "country": [
+    "IN"
+   ],
+   "india_eligibility": "yes",
+   "method": "manual",
+   "update_frequency": "unknown",
+   "check_frequency": "weekly",
+   "enabled": false,
+   "automation_permitted": "unreviewed",
+   "terms_url": "https://scholarships.gov.in/terms-conditions",
+   "notes": "No feed found. A person checks this page. Its deadlines have changed before (CSSS moved from 30-11-2026 to 31-12-2026).",
+   "status": {
+    "health": "manual_only",
+    "last_outcome": "skipped_manual"
+   }
+  },
+  {
+   "id": "gsoc-timeline",
+   "name": "Google Summer of Code: timeline",
+   "organisation": "Google Open Source",
+   "official_url": "https://developers.google.com/open-source/gsoc/timeline",
+   "categories": [
+    "Student resources"
+   ],
+   "country": [
+    "unknown"
+   ],
+   "india_eligibility": "unknown",
+   "method": "manual",
+   "update_frequency": "irregular",
+   "check_frequency": "monthly",
+   "enabled": false,
+   "automation_permitted": "unreviewed",
+   "terms_url": "https://developers.google.com/terms/site-terms",
+   "notes": "Dates can shift each year. The page's summary box disagreed with its detailed timeline on 2026-12-26, so a person should read the detailed timeline.",
+   "status": {
+    "health": "manual_only",
+    "last_outcome": "skipped_manual"
+   }
+  },
+  {
+   "id": "github-education-pack",
+   "name": "GitHub Student Developer Pack: offers page",
+   "organisation": "GitHub Education",
+   "official_url": "https://education.github.com/pack",
+   "categories": [
+    "Freebies & benefits"
+   ],
+   "country": [
+    "ANY"
+   ],
+   "india_eligibility": "unknown",
+   "method": "manual",
+   "update_frequency": "irregular",
+   "check_frequency": "monthly",
+   "enabled": false,
+   "automation_permitted": "unreviewed",
+   "terms_url": "https://github.com/site/terms",
+   "notes": "Partner offers on this page change over time. A person re-reads the page and each offer's terms.",
+   "status": {
+    "health": "manual_only",
+    "last_outcome": "skipped_manual"
+   }
+  },
+  {
+   "id": "nsm-events",
+   "name": "National Supercomputing Mission: events and hackathons",
+   "organisation": "National Supercomputing Mission, Government of India",
+   "official_url": "https://nsmindia.in",
+   "categories": [
+    "Competitions"
+   ],
+   "country": [
+    "IN"
+   ],
+   "india_eligibility": "yes",
+   "method": "manual",
+   "update_frequency": "irregular",
+   "check_frequency": "weekly",
+   "enabled": false,
+   "automation_permitted": "unreviewed",
+   "terms_url": "https://nsmindia.in/link-to-us/",
+   "notes": "Official events RSS: https://nsmindia.in/category/events/feed/. RSS and robots checks passed. Linking policy asks websites to inform NSM about links. Automated collection and content republication permission not confirmed. Keep manual until clarified.",
+   "status": {
+    "last_outcome": "skipped_manual",
+    "health": "manual_only"
+   }
+  }
+ ]
 }
