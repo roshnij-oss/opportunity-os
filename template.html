@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>OPPORTUNITY OS</title>
 <meta name="description" content="OPPORTUNITY OS helps students discover and track verified opportunities, including hackathons, internships, scholarships and workshops. Explore eligibility, deadlines and application details, then create action plans and track progress.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070A1A;--s:#0F1530;--line:rgba(255,255,255,.09);--tx:#E8ECFF;--mu:#98A2CC;--v:#8B6CFF;--c:#22D3EE;--ok:#4ADE80;--wa:#FBBF24;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -54,6 +54,169 @@ textarea{min-height:90px}
 #toast.s{opacity:1}
 .err{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);padding:10px 14px;border-radius:10px;margin:8px 18px;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* CLOUD GARDEN — layered, page-specific visual system */
+:root{
+  --bg:#f4f0f8;--surface:#fffdfb;--surface-2:#f4effa;--line:#ded7e8;
+  --tx:#303342;--mu:#626879;--v:#7965a5;--c:#527e9b;--ok:#47785c;--wa:#95652d;
+  --page-a:#e9e1f3;--page-b:#e4edf5;--page-c:#e8eee4;
+  color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+ margin:0;min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));
+ color:var(--tx);font:400 16px/1.65 "DM Sans",system-ui,sans-serif;
+ background:
+  radial-gradient(ellipse at 8% 5%,rgba(193,174,220,.48),transparent 34rem),
+  radial-gradient(ellipse at 92% 22%,rgba(169,199,218,.42),transparent 31rem),
+  linear-gradient(145deg,#f8f2ed 0%,#f0edf7 48%,#edf3f5 100%);
+ transition:background .35s ease,color .25s ease
+}
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.48}
+body::before{width:25rem;height:25rem;right:-12rem;top:18rem;background:radial-gradient(circle,#d7c9eb 0%,rgba(215,201,235,0) 70%)}
+body::after{width:22rem;height:22rem;left:-12rem;bottom:2rem;background:radial-gradient(circle,#c9dce7 0%,rgba(201,220,231,0) 70%)}
+h1,h2,h3,.brand{font-family:"Fraunces",Georgia,serif;line-height:1.12;letter-spacing:-.025em;margin:0;color:#343344}
+h1{font-weight:600}
+h2{font-weight:600}
+a{color:#4e6688;text-underline-offset:3px}
+a:hover{color:#725a9b}
+:focus-visible{outline:3px solid #6e5b9b;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{
+ position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;
+ gap:20px;padding:18px 24px;max-width:1120px;margin:0 auto
+}
+.brand{min-height:48px;display:flex;gap:11px;align-items:center;font:700 16px "DM Sans",sans-serif;letter-spacing:.08em;color:#464052;text-decoration:none}
+.brand svg{filter:drop-shadow(0 4px 7px rgba(111,91,147,.18))}
+nav{display:flex;align-items:center;gap:7px;padding:7px;border:1px solid rgba(129,112,155,.16);border-radius:999px;background:rgba(255,253,251,.76);box-shadow:0 8px 24px rgba(67,58,82,.07);backdrop-filter:blur(16px)}
+nav a{display:inline-flex;align-items:center;justify-content:center;color:#646477;text-decoration:none;font-size:13px;font-weight:700;padding:10px 17px;border-radius:999px;min-height:42px;transition:background .2s,color .2s,transform .2s}
+nav a:hover{background:#f0eaf7;color:#51466a;transform:translateY(-1px)}
+nav a[aria-current=page]{color:#fff;background:linear-gradient(120deg,#8170a8,#829eb5);box-shadow:0 4px 12px rgba(103,91,133,.2)}
+.glass{
+ background:rgba(255,253,251,.83);border:1px solid rgba(126,112,150,.18);
+ border-radius:22px;backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(75,66,91,.065)
+}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;
+ padding:0 19px;border-radius:999px;border:1px solid rgba(116,101,148,.24);
+ background:rgba(255,255,255,.72);color:#514b62;font:700 14px "DM Sans",sans-serif;
+ cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s
+}
+.btn:hover{border-color:#9b8ab8;box-shadow:0 7px 18px rgba(87,75,115,.12);transform:translateY(-1px);color:#433955}
+.btn.p{background:linear-gradient(115deg,#8874ad,#779bb4);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(112,97,147,.2)}
+.btn.p:hover{color:#fff;box-shadow:0 10px 22px rgba(112,97,147,.27)}
+.btn.on{background:#e9e1f3;border-color:#aa99c5;color:#51446c}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:#e4edf3;color:#3f647d;border:1px solid rgba(83,126,155,.13)}
+.chip.v{background:#eee7f6;color:#665284;border-color:#ddd0ed}
+.chip.w{background:#f8edda;color:#805624;border-color:#ead8b8}
+.chip.m{background:#efedf0;color:#5f606b;border-color:#e0dce3}
+.mu{color:var(--mu)}.sm{font-size:14px}
+.hero{position:relative;isolation:isolate;display:grid;gap:30px;padding:clamp(36px,6vw,76px) clamp(20px,4vw,54px);margin:18px 0 42px;border:1px solid rgba(139,119,166,.2);border-radius:32px;overflow:hidden;background:linear-gradient(118deg,rgba(236,226,246,.96),rgba(229,239,246,.94) 58%,rgba(246,235,229,.92));box-shadow:0 18px 48px rgba(86,72,112,.09)}
+.hero::before{content:"";position:absolute;z-index:-1;width:25rem;height:25rem;right:-6rem;top:-12rem;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.88),rgba(193,176,220,.42) 46%,rgba(193,176,220,0) 72%)}
+.hero::after{content:"";position:absolute;z-index:-1;width:18rem;height:18rem;right:17%;bottom:-13rem;border-radius:50%;background:radial-gradient(circle,rgba(166,198,216,.48),transparent 70%)}
+.hero h1{font-size:clamp(40px,6.5vw,70px);max-width:13ch;font-weight:600}
+.hero p{max-width:58ch;font-size:17px;color:#55586b;line-height:1.8}
+.hero>.glass{background:rgba(255,255,255,.67);border-color:rgba(255,255,255,.78);box-shadow:0 14px 34px rgba(91,78,115,.1)}
+.grid{display:grid;gap:18px}
+@media(min-width:700px){.hero{grid-template-columns:1.15fr .85fr;align-items:center}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{padding:21px;display:flex;flex-direction:column;gap:12px;border-radius:20px}
+.card h3{font-size:21px}
+.card h3 a{color:#39384a;text-decoration:none;display:inline-block;padding:5px 0}
+.card{margin:0}
+.card>a,.row>a:not(.btn){display:inline-block;padding:7px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+section{margin:36px 0}
+section>h2{font-size:clamp(25px,3vw,32px);margin-bottom:17px}
+#app>section:first-child>h1{font-size:clamp(36px,5vw,52px)!important;margin-bottom:12px}
+.f{display:grid;gap:11px;margin:20px 0;padding:18px;border-radius:22px;background:rgba(255,255,255,.62);border:1px solid rgba(126,112,150,.16)}
+@media(min-width:700px){.f{grid-template-columns:2fr repeat(4,1fr)}}
+input,select,textarea{width:100%;min-height:46px;background:#fffdfa;color:#303342;border:1px solid #d9d2e1;border-radius:13px;padding:11px 13px;font:500 14px "DM Sans",sans-serif;box-shadow:inset 0 1px 2px rgba(58,49,74,.025)}
+input::placeholder,textarea::placeholder{color:#77788a;opacity:1}
+input:focus,select:focus,textarea:focus{border-color:#8d7caf;outline:3px solid rgba(141,124,175,.18)}
+textarea{min-height:96px}
+.cats{display:flex;gap:9px;overflow-x:auto;padding:8px 2px 12px;scrollbar-width:thin}
+.cats .btn{white-space:nowrap;background:#f4eff9}
+.cats .btn:nth-child(3n+2){background:#edf3f7}
+.cats .btn:nth-child(3n){background:#eff3eb}
+.cats .btn.on{background:#8070a5;color:#fff;border-color:#8070a5}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:14px;border:1px solid #e1dbe7;margin-bottom:9px;cursor:pointer;background:rgba(255,255,255,.76);color:#3d3c4b}
+.ck input{width:22px;min-height:22px;margin-top:2px;accent-color:#8170a8;box-shadow:none}
+.ck.d span.t{text-decoration:line-through;color:#747382}
+.bar{height:9px;border-radius:99px;background:#e6e0eb;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#a18bc4,#80a9bd);transition:width .4s}
+.rem{padding:15px 17px;border-radius:16px;border:1px solid #e6d4b4;background:#fbf1df;color:#664b2c;margin-bottom:14px}
+.rem.ok{border-color:#c9ddcb;background:#edf4e9;color:#385b43}
+.tl{border-left:2px solid #d7cde3;margin-left:6px;padding-left:18px}
+.tl div{margin-bottom:14px;position:relative}
+.tl div::before{content:"";position:absolute;left:-25px;top:7px;width:11px;height:11px;border-radius:50%;background:#8b79ad;box-shadow:0 0 0 4px #eee8f5}
+.stat{padding:19px 21px;border-radius:20px;background:linear-gradient(145deg,#fffdfa,#f0eaf7)}
+.stat:nth-child(2){background:linear-gradient(145deg,#fffdfa,#e9f1f6)}
+.stat:nth-child(3){background:linear-gradient(145deg,#fffdfa,#edf2e9)}
+.stat b{font:600 34px "Fraunces",Georgia,serif;display:block;color:#514568}
+.empty{padding:32px;text-align:center}
+.demo{display:inline-block;border:1px solid #e6cfae;background:#fbf0dc;color:#765126;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+#toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#655581;color:#fff;padding:11px 19px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;box-shadow:0 8px 24px rgba(61,48,83,.25)}
+#toast.s{opacity:1}
+.err{background:#fff0ee;border:1px solid #e8b8b1;color:#713e39;padding:12px 15px;border-radius:14px;margin:8px 18px;font-size:14px}
+details{border-radius:15px}
+summary.btn{display:inline-flex;cursor:pointer}
+#app{min-height:65vh;animation:cloud-arrive .38s ease both}
+#app>section:nth-of-type(odd)>.glass.card{background:linear-gradient(145deg,#fffdfa,#f0eafa)}
+#app>section:nth-of-type(even)>.glass.card{background:linear-gradient(145deg,#fffdfa,#edf3f7)}
+#app .grid>.glass.card:nth-child(3n+2){background:linear-gradient(145deg,#fffdfa,#eaf1f6)}
+#app .grid>.glass.card:nth-child(3n){background:linear-gradient(145deg,#fffdfa,#eef2e9)}
+/* Page-specific atmospheres: navigation state changes the whole canvas. */
+body:has(nav a[href="#/discover"][aria-current="page"]){
+ background:radial-gradient(ellipse at 8% 4%,rgba(184,199,225,.68),transparent 34rem),radial-gradient(ellipse at 92% 20%,rgba(201,185,229,.5),transparent 30rem),linear-gradient(145deg,#edf3f8,#e9e5f3 58%,#f3edf5)
+}
+body:has(nav a[href="#/dashboard"][aria-current="page"]){
+ background:radial-gradient(ellipse at 8% 4%,rgba(183,202,177,.55),transparent 34rem),radial-gradient(ellipse at 92% 20%,rgba(215,201,229,.48),transparent 31rem),linear-gradient(145deg,#eef2e9,#e9f0eb 52%,#f2edf5)
+}
+body:has(nav a[href="#/tracker"][aria-current="page"]){
+ background:radial-gradient(ellipse at 8% 4%,rgba(232,194,181,.55),transparent 34rem),radial-gradient(ellipse at 92% 20%,rgba(205,188,225,.48),transparent 31rem),linear-gradient(145deg,#f7eee9,#f0e9f3 55%,#f5f0e8)
+}
+body:has(nav a[href="#/discover"][aria-current="page"]) .f{background:rgba(255,255,255,.68);border-color:#cfd9e8}
+body:has(nav a[href="#/dashboard"][aria-current="page"]) .stat{box-shadow:0 12px 30px rgba(79,105,79,.08)}
+@keyframes cloud-arrive{from{opacity:.72;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:760px){body{padding-bottom:40px}nav{position:static;gap:6px}}
+@media(max-width:759px){
+ header{display:block;padding:12px 18px 8px}
+ .brand{margin-bottom:10px}
+ nav{position:fixed;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:15;justify-content:space-around;padding:6px;border-radius:22px;background:rgba(255,253,251,.94);border:1px solid rgba(126,112,150,.2);box-shadow:0 10px 28px rgba(57,49,73,.16);backdrop-filter:blur(18px)}
+ nav a{font-size:12px;padding:9px 11px;min-height:42px}
+ .wrap{padding:0 17px}
+ .hero{padding:31px 23px;margin:14px 0 32px;border-radius:25px}
+ .hero h1{font-size:clamp(38px,11vw,54px)}
+ .grid{gap:13px}
+ .card{padding:18px}
+ section{margin:29px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
+\n/* FIELD NOTES — illustrated celestial scrapbook art direction */
+:root{--ink:#352c45;--muted:#706979;--paper:#fbf6ee;--plum:#684d80;--lav:#dfd0eb;--blue:#cbdfe7;--rose:#ebd0ca;--sage:#d9e2d2;--line:rgba(83,64,100,.18);--tx:var(--ink);--mu:var(--muted);--v:var(--plum);--c:#557d91;color-scheme:light}
+html{background:#eee6dc}body{color:var(--ink);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 8% 7%,rgba(213,195,232,.7),transparent 30rem),radial-gradient(ellipse at 92% 28%,rgba(192,216,226,.62),transparent 31rem),radial-gradient(ellipse at 55% 100%,rgba(239,211,194,.5),transparent 34rem),#f4eee5;background-attachment:fixed}
+body::before{width:30rem;height:30rem;right:-15rem;top:8rem;background:radial-gradient(circle,rgba(193,171,219,.35),transparent 70%);filter:none}body::after{width:26rem;height:26rem;left:-14rem;bottom:0;background:radial-gradient(circle,rgba(180,207,215,.4),transparent 70%);filter:none}
+h1,h2,h3,.brand{font-family:"Fraunces",Georgia,serif;color:#392f49;letter-spacing:-.035em}h1{font-weight:600}h2{font-weight:600}
+.wrap{max-width:1180px;padding-left:clamp(18px,4vw,48px);padding-right:clamp(18px,4vw,48px)}header{max-width:1180px;padding:20px clamp(18px,4vw,48px)}.brand{font:700 14px "DM Sans",sans-serif;letter-spacing:.12em;color:#493953}.brand svg{width:34px;height:34px}
+nav{background:rgba(255,251,245,.82);border:1px solid rgba(99,78,118,.18);box-shadow:0 9px 28px rgba(74,57,85,.08);padding:6px;border-radius:16px}nav a{font-size:13px;padding:10px 16px;border-radius:12px;color:#746b7c}nav a[aria-current=page]{background:#5c486f;color:white;box-shadow:0 5px 13px rgba(80,60,100,.22)}nav a:hover{background:#eee4f2;color:#4d3b61}
+.glass{background:rgba(255,251,245,.84);border:1px solid rgba(104,82,118,.18);border-radius:22px;backdrop-filter:blur(9px);box-shadow:0 13px 32px rgba(76,58,84,.075)}.btn{border:1px solid rgba(91,70,108,.23);background:rgba(255,252,247,.86);color:#51445e;border-radius:13px;font-weight:700}.btn:hover{background:#f1e9f5;border-color:#a891bd;color:#42314f}.btn.p{background:#604a76;color:white;border-color:#604a76;box-shadow:0 7px 17px rgba(84,62,105,.22)}.btn.p:hover{background:#755c8e;color:white}.btn.on{background:#e9dff0;border-color:#9d83b4;color:#503d65}
+.chip{background:#e2edf0;color:#416778;border:1px solid rgba(85,125,145,.14);border-radius:8px;font-size:11px}.chip.v{background:#eee4f3;color:#654d7a;border-color:#ddcce8}.chip.w{background:#f5e7ce;color:#805c2d;border-color:#ead5ad}.chip.m{background:#eeeae4;color:#68616b;border-color:#e2d9cf}
+.hero{position:relative;isolation:isolate;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:clamp(24px,5vw,64px);padding:clamp(30px,5vw,64px);margin:20px 0 52px;border:1px solid rgba(111,85,133,.2);border-radius:34px;overflow:hidden;background:linear-gradient(112deg,#eee3f4 0%,#e2edf0 58%,#f7e9dc 100%);box-shadow:0 22px 55px rgba(76,58,89,.12)}
+.hero::before{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-130px;top:-185px;border:1px solid rgba(110,81,137,.18);border-radius:50%;background:radial-gradient(circle at 42% 44%,rgba(255,255,255,.9),rgba(208,188,226,.46) 43%,transparent 70%);box-shadow:0 0 0 28px rgba(255,255,255,.13),0 0 0 58px rgba(255,255,255,.09)}
+.hero::after{content:"✦     ☾     ✧";position:absolute;right:7%;bottom:7%;font:24px Georgia,serif;letter-spacing:14px;color:rgba(100,75,126,.4);transform:rotate(-8deg);pointer-events:none}
+.hero h1{font-size:clamp(44px,6.5vw,76px);max-width:10ch;line-height:.99;margin-bottom:18px;color:#3d304e}.hero p{font-size:16px;line-height:1.85;color:#655e70;max-width:52ch}.hero>.glass{position:relative;background:rgba(255,251,245,.78);border:1px solid white;box-shadow:0 18px 40px rgba(78,59,93,.12);border-radius:25px;padding:25px;transform:rotate(1deg)}.hero-illustration{display:block;width:100%;height:132px;margin:-8px auto 12px;overflow:visible}.hero>.glass::before{content:"FIELD NOTE  /  01";display:block;font:700 10px "DM Sans",sans-serif;letter-spacing:.18em;color:#90799f;margin-bottom:17px}.hero>.glass::after{content:"✦";position:absolute;right:22px;top:15px;font-size:21px;color:#b58b58}
+section{margin:48px 0}section>h2{font-size:clamp(28px,3.5vw,38px);margin-bottom:20px}#app>section:first-child>h1{font-size:clamp(38px,5.5vw,58px)!important;margin:0 0 10px}.grid{gap:20px}.card{padding:22px;border-radius:20px;gap:13px;position:relative;overflow:hidden}.card h3{font-size:22px;line-height:1.18}.card h3 a{color:#40334f}.card h3 a:hover{color:#806394}.card:nth-child(3n+1){background:rgba(250,246,239,.94)}.card:nth-child(3n+2){background:rgba(242,237,248,.94)}.card:nth-child(3n){background:rgba(235,243,244,.94)}.card::after{content:"";position:absolute;width:84px;height:84px;right:-37px;top:-39px;border:1px solid rgba(111,83,133,.14);border-radius:50%;box-shadow:0 0 0 12px rgba(255,255,255,.12),0 0 0 25px rgba(255,255,255,.08);pointer-events:none}.card .row:last-child{margin-top:auto;padding-top:5px}
+.f{grid-template-columns:repeat(4,minmax(0,1fr));padding:20px;background:rgba(255,250,244,.78);border:1px solid rgba(104,82,118,.15);border-radius:22px;box-shadow:0 9px 26px rgba(76,58,84,.05)}.f input[type=search]{grid-column:span 2}input,select,textarea{background:#fffaf4;color:#40384b;border:1px solid rgba(102,80,119,.22);border-radius:12px}input:focus,select:focus,textarea:focus{border-color:#8a70a3;box-shadow:0 0 0 3px rgba(138,112,163,.13);outline:none}.cats{padding:8px 2px 13px;gap:9px;flex-wrap:wrap;overflow:visible}.cats .btn{white-space:nowrap;background:rgba(255,250,244,.8)}.cats .btn.on{background:#604a76;color:white}#resultCount{font-weight:700;color:#4f405e}.stat{background:rgba(249,243,235,.9)}.stat b{font-family:"Fraunces",Georgia,serif;font-size:36px;color:#5e4874}.empty{padding:36px;text-align:center;background:rgba(250,246,239,.86)}.ck{background:rgba(255,252,247,.84);border-color:rgba(105,82,120,.16)}.ck input{accent-color:#70558d}.bar i{background:linear-gradient(90deg,#80629a,#7399a7)}.tl{border-color:#cfc1d6}.tl div::before{background:#80629a}#toast{background:#604a76;color:white;border-radius:12px}
+.discover-intro{position:relative;padding:34px clamp(22px,4vw,48px) 30px;margin:22px 0 28px;border-radius:30px;background:linear-gradient(115deg,#e8dff0,#e2edf0 62%,#f4e6d8);border:1px solid rgba(110,83,131,.18);overflow:hidden}.discover-intro::after{content:"✧   ✦   ☾";position:absolute;right:5%;top:18%;font:clamp(28px,4vw,48px) Georgia,serif;letter-spacing:12px;color:rgba(108,82,132,.35);transform:rotate(9deg)}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#806b91;margin-bottom:10px}.discover-tools-label{font:700 11px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#806b91;margin:28px 0 8px}
+body:has(nav a[href="#/discover"][aria-current="page"]){background:radial-gradient(ellipse at 5% 12%,rgba(214,197,232,.7),transparent 30rem),radial-gradient(ellipse at 92% 40%,rgba(193,216,226,.6),transparent 31rem),#f1ebf3}body:has(nav a[href="#/dashboard"][aria-current="page"]){background:radial-gradient(ellipse at 10% 8%,rgba(231,207,193,.6),transparent 30rem),radial-gradient(ellipse at 90% 40%,rgba(208,220,197,.55),transparent 30rem),#f3eee5}body:has(nav a[href="#/tracker"][aria-current="page"]){background:radial-gradient(ellipse at 10% 8%,rgba(190,213,222,.65),transparent 30rem),radial-gradient(ellipse at 90% 40%,rgba(219,201,230,.5),transparent 30rem),#edf1ef}
+@media(max-width:759px){body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}header{padding:14px 18px;gap:8px;flex-wrap:wrap}nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;justify-content:space-around;border-radius:16px;padding:6px;background:rgba(255,250,245,.96);box-shadow:0 10px 30px rgba(62,48,74,.2)}nav a{padding:9px 10px;font-size:12px;min-height:40px}.hero{grid-template-columns:1fr;padding:29px 22px;margin:14px 0 36px;border-radius:26px;gap:26px}.hero h1{font-size:clamp(42px,12vw,60px)}.hero>.glass{transform:rotate(.5deg)}.hero::after{right:3%;bottom:4%;font-size:17px}.f{grid-template-columns:1fr 1fr;padding:13px;gap:9px}.f input[type=search]{grid-column:1/-1}.discover-intro{padding:27px 22px;border-radius:24px}.discover-intro::after{right:2%;top:8%;font-size:24px}section{margin:36px 0}}
+@media(max-width:420px){.brand{font-size:12px;letter-spacing:.08em}.f{grid-template-columns:1fr}.f input[type=search]{grid-column:auto}nav a{font-size:11px;padding:8px 9px}}
+@media(prefers-reduced-motion:no-preference){.hero>.glass{animation:note-arrive .65s ease-out both}.hero h1{animation:title-arrive .55s ease-out both}@keyframes note-arrive{from{opacity:0;transform:translateY(12px) rotate(1deg)}to{opacity:1;transform:translateY(0) rotate(1deg)}}@keyframes title-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
+
 </style></head><body>
 <header><a class="brand" href="#/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#8B6CFF" stroke-width="4"/><path d="M16 4a12 12 0 0 1 12 12" fill="none" stroke="#22D3EE" stroke-width="4" stroke-linecap="round"/><path d="M12 19l8-8m0 0h-6m6 0v6" stroke="#E8ECFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>OPPORTUNITY OS</a>
 <nav aria-label="Main"><a href="#/">Home</a><a href="#/discover">Discover</a><a href="#/dashboard">Dashboard</a><a href="#/tracker">Tracker</a></nav></header>
@@ -64,8 +227,8 @@ const T0=new Date();T0.setHours(0,0,0,0);
 const RAW=/*LISTINGS*/[];
 const CL={free:"Free to apply",paid:"Paid entry",not_stated:"Cost not stated"};
 const TPL=["Open the official page and read the eligibility rules|14","Check you meet each requirement|10","Gather only what the organiser asks for, on their site|6","Apply through the official link only|2","Note the date you applied and any confirmation|0"];
-const D=RAW.map(r=>({...r,t:r.title,c:r.category,p:r.organiser,m:r.mode,d:r.deadline?Math.round((new Date(r.deadline+"T00:00:00")-T0)/864e5):9999,e:r.eligibility[0]||"See official page",desc:r.description,el:r.eligibility,docs:r.documents||[],sk:r.skills||[],tk:r.tasks&&r.tasks.length?r.tasks:TPL,cl:CL[r.cost]||"Cost not stated"}));
-const sk=o=>o.d<0?20000-o.d:o.d,stat=o=>o.d<0?"Closed":o.d>=9999?"No deadline":o.d<=7?"Closing soon":"Open";
+const D=RAW.map(r=>({...r,t:r.title,c:r.category,p:r.organiser,m:r.mode,d:r.deadline?Math.round((new Date(r.deadline+"T00:00:00")-T0)/864e5):9999,od:r.opens?Math.round((new Date(r.opens+"T00:00:00")-T0)/864e5):null,e:r.eligibility[0]||"See official page",desc:r.description,el:r.eligibility,docs:r.documents||[],sk:r.skills||[],tk:r.tasks&&r.tasks.length?r.tasks:TPL,cl:CL[r.cost]||"Cost not stated"}));
+const sk=o=>o.d<0?20000-o.d:o.d,stat=o=>o.d<0?"Closed":o.od!==null&&o.od>0?"Upcoming":o.d>=9999?"No deadline":o.d<=7?"Closing soon":"Open";
 const STALE=14,age=x=>x?Math.floor((T0-new Date(x.slice(0,10)+"T00:00:00"))/864e5):null;
 const conf=o=>o.last_verified?o.last_verified.slice(0,10):null;
 const vs=o=>{const c=o.check||{},a=age(conf(o));return o.d<0?["Closed","m"]:o.needs_review?["Needs review","d"]:c.result==="unreachable"?["Source unreachable","d"]:a===null||a>STALE?["Stale: last confirmed "+(a===null?"never":a+" days ago"),"d"]:o.verification==="verified"?["Verified","c"]:["Unverified","d"]};
@@ -74,7 +237,10 @@ const trustRows=o=>{const c=o.check||{};return`<li>Status: ${esc(vs(o)[0])}</li>
 const hn=D.find(o=>o.d>=0)||D[0];
 const CATS=["All","Competitions","Internships & careers","Education & learning","Government & financial","Travel & exposure","Volunteering & impact","Freebies & benefits","Passions & activities","Student resources"];
 const ST=["Interested","Preparing","Applied","Shortlisted","Selected","Not selected"];
-const K="oos-v2";let S={saved:[],plans:{},apps:{},log:[],reports:[]},F={q:"",c:"All",m:"",st:"",co:"",s:"deadline"},bad=false,last="";
+const SUBS=[...new Set(D.map(o=>o.subcategory).filter(Boolean))].sort();
+const EDUS=[...new Set(D.flatMap(o=>o.education_levels||[]))].sort();
+const FUNDING_OPTIONS=[["confirmed","Funding confirmed"],["scheme_dependent","Scheme-dependent funding"],["unconfirmed","Funding not confirmed"],["not_applicable","Not a funding programme"],["unknown","Funding details unknown"]];
+const K="oos-v2";let S={saved:[],plans:{},apps:{},log:[],reports:[]},F={q:"",c:"All",m:"",st:"",co:"",s:"deadline",sub:"",edu:"",country:"",age:"",funding:"",benefits:""},bad=false,last="";
 try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(x){bad=true}
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){bad=true;$("#e").innerHTML='<div class="err">Progress cannot be saved in this browser, so it will be lost on refresh. Turn off private mode or allow site storage.</div>'}};
@@ -84,18 +250,74 @@ const get=id=>D.find(o=>o.id===id),fd=n=>n==null||n>=9999?"no date":new Date(T0.
 const pl=id=>S.plans[id]||(S.plans[id]={on:false,done:{},el:{}});
 const tasks=o=>o.tk.map((x,i)=>{const[a,b]=x.split("|");return{i,t:a,off:o.d>=9999?null:Math.max(0,o.d-(+b))}});
 const prog=o=>{const p=S.plans[o.id];if(!p||!p.on)return null;const n=tasks(o).length,d=Object.values(p.done).filter(Boolean).length;return{n,d,pc:Math.round(d/n*100)}};
-const dl=o=>o.d>=9999?"No deadline stated":o.d<0?"Closed":o.d===0?"Due today":o.d===1?"1 day left":o.d+" days left";
+const dl=o=>o.od!==null&&o.od>0?"Opens in "+o.od+" days":o.d>=9999?"No deadline stated":o.d<0?"Closed":o.d===0?"Due today":o.d===1?"1 day left":o.d+" days left";
 const ring=(pc,sz=84)=>{const r=sz/2-8,c=2*Math.PI*r;return`<svg width="${sz}" height="${sz}" role="img" aria-label="${pc}% complete"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#22D3EE" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pc/100)}" transform="rotate(-90 ${sz/2} ${sz/2})" style="transition:stroke-dashoffset .5s"/><text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" fill="#E8ECFF" font-family="Sora,Inter,sans-serif" font-weight="800" font-size="${sz/4.2}">${pc}%</text></svg>`};
-const card=o=>{const sv=S.saved.includes(o.id);return`<article class="glass card"><div class="row sp"><span class="chip v">${esc(o.c)}</span>${vb(o)}</div><h3><a href="#/o/${o.id}">${esc(o.t)}</a></h3><div class="mu sm">${esc(o.p)}</div><div class="row"><span class="chip ${o.d>=0&&o.d<=7?"w":""}">${dl(o)}${o.d<9999?" · "+fd(o.d):""}</span><span class="chip m">${o.m}</span><span class="chip m">${esc(o.cl)}</span></div><div class="sm">${esc(o.e)}</div><div class="mu sm">Last confirmed ${esc(conf(o)||"never")}</div><div class="row"><a class="btn p" href="#/o/${o.id}">View details</a><button class="btn ${sv?"on":""}" data-a="save" data-id="${o.id}" aria-pressed="${sv}">${sv?"Saved":"Save"}</button></div></article>`};
-function list(){const q=F.q.toLowerCase();let r=D.filter(o=>(F.c==="All"||o.c===F.c)&&(!F.m||o.m===F.m)&&(!F.st||stat(o)===F.st)&&(!F.co||o.cost===F.co)&&(!q||(o.t+o.p+o.c+o.desc).toLowerCase().includes(q)));r.sort((a,b)=>F.s==="deadline"?sk(a)-sk(b):sk(b)-sk(a));return r.length?r.map(card).join(""):`<div class="glass empty" style="grid-column:1/-1"><h3>No listings match</h3><p class="mu">Try removing a filter. Some categories have no verified listings yet. We add a listing only after checking the original source.</p><button class="btn" data-a="clear">Clear filters</button></div>`}
+const fundingLabel=o=>{
+ const labels={
+  confirmed:"Funding confirmed",
+  scheme_dependent:"Funding depends on scheme",
+  unconfirmed:"Funding not confirmed",
+  not_applicable:"Not a funding programme",
+  unknown:"Funding details unknown"
+ };
+ return labels[o.funding_status||"unknown"];
+};
+const card=o=>{const sv=S.saved.includes(o.id);return`<article class="glass card"><div class="row sp"><span class="chip v">${esc(o.c)}</span>${vb(o)}</div><h3><a href="#/o/${o.id}">${esc(o.t)}</a></h3><div class="mu sm">${esc(o.p)}</div><div class="row"><span class="chip ${o.d>=0&&o.d<=7?"w":""}">${dl(o)}${o.d<9999?" · "+fd(o.d):""}</span><span class="chip m">${o.m}</span><span class="chip m">${esc(o.cl)}</span></div><div class="sm">${esc(o.e)}</div><div class="mu sm">Funding: ${esc(fundingLabel(o))}</div><div class="mu sm">Last confirmed ${esc(conf(o)||"never")}</div><div class="row"><a class="btn p" href="#/o/${o.id}">View details</a><button class="btn ${sv?"on":""}" data-a="save" data-id="${o.id}" aria-pressed="${sv}">${sv?"Saved":"Save"}</button></div></article>`};
+function filtered(){
+ const q=F.q.toLowerCase();
+ let r=D.filter(o=>{
+  const countries=o.country||[];
+  const ageMatch=!F.age||(F.age==="under18"
+   ?Number.isInteger(o.age_min)&&o.age_min<18&&(o.age_max==null||o.age_max>=13)
+   :Number.isInteger(o.age_min)&&o.age_min>=18);
+  return (F.c==="All"||o.c===F.c)
+   &&(!F.m||o.m===F.m)
+   &&(!F.st||stat(o)===F.st)
+   &&(!F.co||o.cost===F.co)
+   &&(!F.sub||o.subcategory===F.sub)
+   &&(!F.edu||(o.education_levels||[]).includes(F.edu))
+   &&(!F.country||(countries.includes(F.country)||(F.country==="IN"&&countries.includes("ANY"))))
+   &&ageMatch
+   &&(!F.funding||(o.funding_status||"unknown")===F.funding)
+   &&(!F.benefits||(o.benefits||[]).some(b=>b&&b.confirmed===true))
+   &&(!q||(o.t+" "+o.p+" "+o.c+" "+(o.subcategory||"")+" "+o.desc).toLowerCase().includes(q));
+ });
+ r.sort((a,b)=>F.s==="deadline"?sk(a)-sk(b):sk(b)-sk(a));
+ return r;
+}
+function activeFilterCount(){
+ return [F.q,F.c!=="All"?F.c:"",F.m,F.st,F.co,F.sub,F.edu,F.country,F.age,F.funding,F.benefits].filter(Boolean).length;
+}
+function updateFilterSummary(){
+ const count=$("#resultCount"),active=$("#activeCount");
+ if(count)count.textContent=filtered().length+" matching opportunities";
+ if(active)active.textContent=activeFilterCount()+" active filters";
+}
+function list(){
+ const r=filtered();
+ return r.length?r.map(card).join(""):`<div class="glass empty" style="grid-column:1/-1"><h3>No listings match</h3><p class="mu">Try removing a filter. Missing eligibility information is not treated as confirmation.</p><button class="btn" data-a="clear">Clear all filters</button></div>`;
+}
 const opt=(a,v,l)=>`<option value="${v}" ${a===v?"selected":""}>${l}</option>`;
-function home(){const all=Object.values(S.plans).filter(p=>p.on).length,tt=D.reduce((n,o)=>{const p=prog(o);return n+(p?p.n:0)},0),td=D.reduce((n,o)=>{const p=prog(o);return n+(p?p.d:0)},0),pc=tt?Math.round(td/tt*100):50;
-return`<div class="hero"><div><h1>Discover more than you knew was possible.</h1><p>Opportunities, scholarships and student benefits are scattered across many sites. OPPORTUNITY OS collects them from their original organisers, shows where each came from and when it was last checked, then turns the one you pick into a plan you can tick off.</p><div class="row" style="margin-top:20px"><a class="btn p" href="#/discover">Explore opportunities</a><a class="btn" href="#/dashboard">Open my dashboard</a></div></div><div class="glass card"><span class="mu sm">Next up</span><h3>${esc(hn.t)}</h3><div class="row"><span class="chip w">${dl(hn)}</span><span class="chip m">${hn.m}</span></div><div class="row">${ring(pc)}<div class="sm mu">${tt?`Your plans: ${td} of ${tt} tasks done`:"Example progress ring. It fills as you tick tasks in your own plan."}</div></div></div></div>
-<section><h2>Why students miss out</h2><div class="grid g2"><div class="glass card"><h3>The problem</h3><p class="mu">Listings live on many sites. Eligibility is buried in long pages. Students find a hackathon, then wonder if they qualify and what to do first.</p></div><div class="glass card"><h3>What this does</h3><p class="mu">Search one list, check eligibility, get a plan written for that opportunity, and track the result from interest to selection.</p></div></div></section>
-<section><h2>On the list</h2><div class="grid g3">${D.slice(0,3).map(card).join("")}</div></section>
-<section><h2>How it works</h2><div class="grid g3"><div class="glass card"><h3>1. Find</h3><p class="mu">Filter by category, mode and difficulty. Sort by deadline.</p></div><div class="glass card"><h3>2. Plan</h3><p class="mu">Check eligibility, then create a dated task list for that opportunity.</p></div><div class="glass card"><h3>3. Track</h3><p class="mu">Save it, set your status and keep notes. Progress survives a refresh.</p></div></div></section>
-<section class="glass empty"><h2>Pick one and start your plan</h2><a class="btn p" href="#/discover">Explore opportunities</a></section>`}
-function discover(){return`<section><h1 style="font-size:34px">Discover</h1><p class="mu">Explore student opportunities with source links and clear verification labels. Always check the organiser's official website for the latest details before applying.</p><div class="cats" role="group" aria-label="Category">${CATS.map(c=>`<button class="btn ${F.c===c?"on":""}" data-a="cat" data-v="${c}">${c}</button>`).join("")}</div><div class="f"><input id="q" type="search" placeholder="Search title, provider or topic" aria-label="Search" value="${esc(F.q)}"><select id="m" aria-label="Mode">${opt(F.m,"","Any mode")}${["Online","Offline","Hybrid"].map(x=>opt(F.m,x,x)).join("")}</select><select id="st" aria-label="Status">${opt(F.st,"","Any status")}${["Open","Closing soon","No deadline","Closed"].map(x=>opt(F.st,x,x)).join("")}</select><select id="co" aria-label="Cost">${opt(F.co,"","Any cost")}${opt(F.co,"free","Free to apply")}${opt(F.co,"paid","Paid entry")}${opt(F.co,"not_stated","Cost not stated")}</select><select id="s" aria-label="Sort">${opt(F.s,"deadline","Closest deadline")}${opt(F.s,"late","Latest deadline")}</select></div><div class="grid g3" id="list">${list()}</div></section>`}
+function home(){const tt=D.reduce((n,o)=>{const p=prog(o);return n+(p?p.n:0)},0),td=D.reduce((n,o)=>{const p=prog(o);return n+(p?p.d:0)},0),pc=tt?Math.round(td/tt*100):50;
+return`<div class="hero"><div><div class="eyebrow">A little more possibility, every day</div><h1>There is a whole world waiting to be found.</h1><p>Scholarships, internships, challenges and student opportunities are scattered everywhere. Find them in one place, follow the original organiser's link, understand the details and turn the next possibility into a plan.</p><div class="row" style="margin-top:24px"><a class="btn p" href="#/discover">Explore the opportunity board ↗</a><a class="btn" href="#/dashboard">My space</a></div><div class="sm mu" style="margin-top:22px;letter-spacing:.04em">✦ &nbsp; Find your next little-big thing.</div></div><div class="glass card"><svg class="hero-illustration" viewBox="0 0 340 150" role="img" aria-label="Decorative crescent moon and orbiting stars"><circle cx="170" cy="76" r="57" fill="#e5d8ed" opacity=".78"/><circle cx="170" cy="76" r="43" fill="#f9f2e8"/><path d="M181 31a48 48 0 1 0 43 77 43 43 0 0 1-43-77Z" fill="#8a719f"/><ellipse cx="170" cy="76" rx="112" ry="37" fill="none" stroke="#9c88b0" stroke-width="1.5" stroke-dasharray="3 6" transform="rotate(-17 170 76)"/><path d="m69 37 4 9 9 4-9 4-4 9-4-9-9-4 9-4 4-9Zm210 62 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#c49b60"/><circle cx="103" cy="112" r="4" fill="#7c9ba6"/><circle cx="253" cy="33" r="3" fill="#7c9ba6"/><path d="M116 122c10-13 19-17 31-17m-15 16c-2-9-8-14-16-16m16 16c4-8 11-11 19-11" fill="none" stroke="#77927b" stroke-width="2" stroke-linecap="round"/></svg><span class="mu sm">YOUR NEXT FIELD NOTE</span><h3>${esc(hn.t)}</h3><div class="row"><span class="chip w">${dl(hn)}</span><span class="chip m">${hn.m}</span></div><div class="row">${ring(pc)}<div class="sm mu">${tt?`Your plans: ${td} of ${tt} tasks done`:"Your progress grows as you build your own plans."}</div></div></div></div>
+<section><div class="eyebrow">A calmer way to find your next step</div><h2>Less searching in circles. More finding your way.</h2><div class="grid g2"><div class="glass card"><span class="eyebrow">01 / Find</span><h3>One place to look around.</h3><p class="mu">Explore opportunities from original organisers, with clear links and useful details in one place.</p></div><div class="glass card"><span class="eyebrow">02 / Make it yours</span><h3>Know what comes next.</h3><p class="mu">Check eligibility, save what matters, create a practical plan and track your own progress.</p></div></div></section>
+<section><div class="row sp"><div><div class="eyebrow">Collected for curious minds</div><h2>Little doors worth opening</h2></div><a class="btn" href="#/discover">See all opportunities ↗</a></div><div class="grid g3">${D.slice(0,3).map(card).join("")}</div></section>
+<section class="glass empty"><div class="eyebrow">Your next chapter starts somewhere</div><h2>Pick one possibility. Start there.</h2><p class="mu">Save it, make a plan and keep your progress in one place.</p><a class="btn p" href="#/discover">Explore opportunities ↗</a></section>`}
+function discover(){return`<section><div class="discover-intro"><div class="eyebrow">The opportunity field guide / 02</div><h1>Go where curiosity takes you.</h1><p>Browse opportunities, find the details that matter and follow every lead back to its original organiser. Check eligibility and deadlines before applying.</p></div><div class="discover-tools-label">Choose a trail</div><div class="cats" role="group" aria-label="Category">${CATS.map(c=>`<button class="btn ${F.c===c?"on":""}" data-a="cat" data-v="${c}">${c}</button>`).join("")}</div><div class="f">
+<input id="q" type="search" placeholder="Search title, provider or topic" aria-label="Search" value="${esc(F.q)}">
+<select id="m" aria-label="Mode">${opt(F.m,"","Any mode")}${["Online","Offline","Hybrid"].map(x=>opt(F.m,x,x)).join("")}</select>
+<select id="st" aria-label="Status">${opt(F.st,"","Any status")}${["Upcoming","Open","Closing soon","No deadline","Closed"].map(x=>opt(F.st,x,x)).join("")}</select>
+<select id="co" aria-label="Cost">${opt(F.co,"","Any cost")}${opt(F.co,"free","Free to apply")}${opt(F.co,"paid","Paid entry")}${opt(F.co,"not_stated","Cost not stated")}</select>
+<select id="sub" aria-label="Subcategory">${opt(F.sub,"","Any subcategory")}${SUBS.map(x=>opt(F.sub,x,x)).join("")}</select>
+<select id="edu" aria-label="Education level">${opt(F.edu,"","Any education level")}${EDUS.map(x=>opt(F.edu,x,x.charAt(0).toUpperCase()+x.slice(1))).join("")}</select>
+<select id="country" aria-label="Country availability">${opt(F.country,"","Any country status")}${opt(F.country,"IN","Available in India (including global)")}${opt(F.country,"ANY","Global availability stated")}${opt(F.country,"unknown","Country eligibility unknown")}</select>
+<select id="age" aria-label="Age eligibility">${opt(F.age,"","Any age requirement")}${opt(F.age,"under18","Under-18 eligibility stated")}${opt(F.age,"18plus","18+ minimum age stated")}</select>
+<select id="funding" aria-label="Funding status">${opt(F.funding,"","Any funding status")}${FUNDING_OPTIONS.map(([v,l])=>opt(F.funding,v,l)).join("")}</select>
+<select id="benefits" aria-label="Benefits">${opt(F.benefits,"","Any benefits")}${opt(F.benefits,"yes","Has confirmed benefits")}</select>
+<select id="s" aria-label="Sort">${opt(F.s,"deadline","Closest deadline")}${opt(F.s,"late","Latest deadline")}</select>
+</div>
+<div class="row sp"><span class="mu sm" id="resultCount">${filtered().length} matching opportunities</span><span class="mu sm" id="activeCount">${activeFilterCount()} active filters</span><button class="btn" data-a="clear">Clear all</button></div>
+<div class="grid g3" id="list">${list()}</div></section>`}
 function detail(id){const o=get(id);if(!o)return`<div class="glass empty" style="margin-top:30px"><h2>Opportunity not found</h2><p class="mu">That link does not match any listing.</p><a class="btn p" href="#/discover">Back to Discover</a></div>`;
 const p=pl(id),sv=S.saved.includes(id),a=S.apps[id],pg=prog(o),ec=o.el.filter((_,i)=>p.el[i]).length,tk=tasks(o);
 const next=pg&&tk.filter(t=>!p.done[t.i]).sort((x,y)=>x.off-y.off)[0];
@@ -103,7 +325,7 @@ return`<section><a href="#/discover" class="sm">← All opportunities</a><div cl
 <div class="row"><button class="btn ${sv?"on":""}" data-a="save" data-id="${id}" aria-pressed="${sv}">${sv?"Saved":"Save opportunity"}</button>${pg||o.d<0?"":`<button class="btn p" data-a="plan" data-id="${id}">Create my action plan</button>`}${a?"":`<button class="btn" data-a="track" data-id="${id}">Track application</button>`}</div></section>
 <div class="grid g2"><section class="glass card"><h2 style="font-size:20px">Who can apply</h2><p class="mu sm">Tick what is true for you. This is a self-check, not an official decision.</p>${o.el.map((x,i)=>`<label class="ck"><input type="checkbox" data-a="elig" data-id="${id}" data-i="${i}" ${p.el[i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}<p class="sm"><b>${ec} of ${o.el.length}</b> confirmed. ${ec===o.el.length?"You have ticked every listed requirement.":"Check the rest before you invest time."}</p></section>
 <section class="glass card"><h2 style="font-size:20px">Needed</h2><div class="sm"><b>Skills</b><div class="row" style="margin:6px 0 12px">${o.sk.map(x=>`<span class="chip m">${esc(x)}</span>`).join("")}</div><b>Documents</b><ul class="mu">${(o.docs.length?o.docs:["Listed on the official page"]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><b>Important dates</b><ul class="mu"><li>Deadline: ${o.d>=9999?"none stated":fd(o.d)+" ("+dl(o)+")"}</li>${o.opens?`<li>Opens: ${esc(o.opens)}</li>`:""}</ul><b>Official page</b><p><a href="${esc(o.official_url)}" target="_blank" rel="noopener noreferrer">${esc(o.official_url)}</a></p></div></section></div>
-<section class="glass card"><h2 style="font-size:20px">Source and trust</h2><div class="sm"><p class="mu">OPPORTUNITY OS only lists this. It does not run the programme, select applicants or give rewards or certificates. Apply through the organiser.</p><ul class="mu"><li>Organiser: ${esc(o.organiser)}</li><li>Source: <a href="${esc(o.source_url)}" target="_blank" rel="noopener noreferrer">${esc(o.source_name)}</a></li>${trustRows(o)}<li>Cost: ${esc(o.cl)}. ${esc(o.cost_note||"")}</li><li>Funding: ${esc(o.funding_note||"Not stated")}</li><li>Rewards: ${esc(o.rewards_note||"Not stated")}</li><li>Certificate: not stated by the source</li><li>Country: ${esc(o.country_scope||"Not stated")}</li>${o.age_note?`<li>Age: ${esc(o.age_note)}</li>`:""}</ul><p class="mu">${esc(o.notes||"")}</p>${o.cost==="paid"?'<div class="rem">This listing involves a fee. Confirm it on the official page and never pay anyone except the organiser.</div>':""}<details><summary class="btn">Report a problem with this listing</summary><label class="mu sm" for="rp${id}">What is wrong?</label><select id="rp${id}"><option>Incorrect information</option><option>Suspicious or asks for a fee</option><option>Broken link</option><option>Expired</option></select><textarea id="rt${id}" placeholder="Details (do not include personal documents)"></textarea><button class="btn" data-a="report" data-id="${id}">Save report</button><p class="mu sm">Reports are saved on this device only. There is no server to receive them yet.</p></details></div></section>
+<section class="glass card"><h2 style="font-size:20px">Source and trust</h2><div class="sm"><p class="mu">OPPORTUNITY OS only lists this. It does not run the programme, select applicants or give rewards or certificates. Apply through the organiser.</p><ul class="mu"><li>Organiser: ${esc(o.organiser)}</li><li>Source: <a href="${esc(o.source_url)}" target="_blank" rel="noopener noreferrer">${esc(o.source_name)}</a></li>${trustRows(o)}<li>Cost: ${esc(o.cl)}. ${esc(o.cost_note||"")}</li><li>Funding: ${esc(o.funding_note||"Not stated")}</li><li>Rewards: ${esc(o.rewards_note||"Not stated")}</li><li>Certificate: ${esc(o.certificate && o.certificate !== "not_stated" ? o.certificate : "Not stated by the source")}</li><li>Country: ${esc(o.country_scope||"Not stated")}</li>${o.age_note?`<li>Age: ${esc(o.age_note)}</li>`:""}</ul><p class="mu">${esc(o.notes||"")}</p>${o.cost==="paid"?'<div class="rem">This listing involves a fee. Confirm it on the official page and never pay anyone except the organiser.</div>':""}<details><summary class="btn">Report a problem with this listing</summary><label class="mu sm" for="rp${id}">What is wrong?</label><select id="rp${id}"><option>Incorrect information</option><option>Suspicious or asks for a fee</option><option>Broken link</option><option>Expired</option></select><textarea id="rt${id}" placeholder="Details (do not include personal documents)"></textarea><button class="btn" data-a="report" data-id="${id}">Save report</button><p class="mu sm">Reports are saved on this device only. There is no server to receive them yet.</p></details></div></section>
 ${a?`<section class="glass card"><h2 style="font-size:20px">Application status</h2>${tr(id)}</section>`:""}
 <section id="plan"><h2>Action plan</h2>${pg?`<div class="rem ${pg.pc===100?"ok":""}"><b>${pg.pc===100?"Plan complete. Time to submit.":(o.d>=9999?"No deadline stated. Work at your own pace":dl(o)+". Deadline "+fd(o.d))}</b><div class="sm">${next?"Next task: "+esc(next.t)+(next.off==null?"":", by "+fd(next.off)):"All tasks are done."}</div></div><div class="row" style="margin-bottom:12px">${ring(pg.pc)}<div><b>${pg.d} of ${pg.n} tasks</b><div class="mu sm">${o.d>=9999?"No deadline, so tasks have no dates.":"Tasks are dated backwards from the deadline."}</div></div></div><div class="bar" style="margin-bottom:14px"><i style="width:${pg.pc}%"></i></div>${tk.map(t=>`<label class="ck ${p.done[t.i]?"d":""}"><input type="checkbox" data-a="task" data-id="${id}" data-i="${t.i}" ${p.done[t.i]?"checked":""}><span class="t">${esc(t.t)}<br><small class="mu">${t.off==null?"No deadline":"Do by "+fd(t.off)}</small></span></label>`).join("")}`:`<div class="glass empty"><p class="mu">Turn this listing into a dated checklist built for ${esc(o.t)}.</p>${o.d<0?'<b>This listing has closed.</b> Check the official page for the next round.':`<button class="btn p" data-a="plan" data-id="${id}">Create my action plan</button>`}</div>`}</section>`}
 function tr(id){const a=S.apps[id];return`<label class="sm mu" for="st${id}">Stage</label><select id="st${id}" data-a="status" data-id="${id}">${ST.map(s=>opt(a.status,s,s)).join("")}</select><label class="sm mu" for="nt${id}" style="display:block;margin-top:10px">Notes</label><textarea id="nt${id}" data-a="notes" data-id="${id}" placeholder="Contacts, links, interview dates…">${esc(a.notes)}</textarea>`}
@@ -126,19 +348,19 @@ else if(a==="plan"){pl(id).on=true;log("Created an action plan for "+o.t);toast(
 else if(a==="track"){S.apps[id]={status:"Interested",notes:""};log("Started tracking "+o.t);toast("Tracking started")}
 else if(a==="cat"){F.c=b.dataset.v;save();return discoverRefresh(true)}
 else if(a==="report"){S.reports.push({id,reason:$("#rp"+id).value,text:$("#rt"+id).value.slice(0,500),t:Date.now()});toast("Report saved on this device only")}
-else if(a==="clear"){F={q:"",c:"All",m:"",st:"",co:"",s:"deadline"};return discoverRefresh(true)}
+else if(a==="clear"){F={q:"",c:"All",m:"",st:"",co:"",s:"deadline",sub:"",edu:"",country:"",age:"",funding:"",benefits:""};save();return discoverRefresh(true)}
 else if(a==="reset"){if(b.dataset.s){S={saved:[],plans:{},apps:{},log:[],reports:[]}}else{b.dataset.s=1;b.textContent="Click again to erase everything";return}}
 save();render()});
-document.addEventListener("change",e=>{const t=e.target,a=t.dataset.a,id=t.dataset.id;if(!a)return;const o=get(id);
+document.addEventListener("change",e=>{const t=e.target,a=t.dataset.a,id=t.dataset.id;const o=get(id);
 if(a==="task"){const p=pl(id);p.done[t.dataset.i]=t.checked;const tk=tasks(o)[t.dataset.i];if(t.checked)log("Completed: "+tk.t+" ("+o.t+")");const g=prog(o);if(t.checked&&g.pc===100)log("Finished the full plan for "+o.t);toast(g.pc+"% complete")}
 else if(a==="elig"){pl(id).el[t.dataset.i]=t.checked}
 else if(a==="status"){S.apps[id].status=t.value;log(o.t+" moved to "+t.value);toast("Status updated")}
 else if(a==="notes"){S.apps[id].notes=t.value;save();toast("Notes saved");return}
-else if(["m","st","co","s"].includes(t.id)){F[t.id]=t.value;return discoverRefresh()}
+else if(["m","st","co","s","sub","edu","country","age","funding","benefits"].includes(t.id)){F[t.id]=t.value;return discoverRefresh()}
 else return;save();render()});
-document.addEventListener("change",e=>{if(["m","st","co","s"].includes(e.target.id)){F[e.target.id]=e.target.value;discoverRefresh()}});
+
 document.addEventListener("input",e=>{if(e.target.id==="q"){F.q=e.target.value;discoverRefresh()}});
-function discoverRefresh(full){if(location.hash.startsWith("#/discover")){if(full)render();else $("#list").innerHTML=list()}}
+function discoverRefresh(full){if(location.hash.startsWith("#/discover")){if(full)render();else{$("#list").innerHTML=list();updateFilterSummary()}}}
 addEventListener("hashchange",render);
 if(bad)$("#e").innerHTML='<div class="err">Progress cannot be saved in this browser, so it will be lost on refresh. Allow site storage to keep your plans.</div>';
 render();

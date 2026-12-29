@@ -23,7 +23,9 @@ def inspect(before,after,log,audit):
     dp=R/"data/discovery_log.json"
     if dp.exists():
         d=json.loads(dp.read_text())
-        for r in d["results"]:out.append(f"  discovery source {r['source']}: {r['result']}"+(f" ({r.get('reason') or r.get('error')})" if r.get("reason") or r.get("error") else f" new={r.get('new')}"))
+        for r in d["results"]:out.append(f"  discovery source {r['source']}: {r.get('outcome') or r.get('result')}"+(f" ({r.get('reason') or r.get('error')})" if r.get("reason") or r.get("error") else f" new={r.get('new')}"))
+        sm=d.get("summary")
+        if sm:out.append(f"  discovery summary: {sm['source_url_requested']} source(s) contacted, {sm['new_candidates']} new candidate(s), {sm['sources_registered']} registered")
         out.append("  (discovery never changes listings; any listing change above would be flagged UNEXPECTED)")
     out.append(f"Audit events this run: {[e['event']+':'+str(e.get('id')) for e in audit if e['at']==log.get('run_at')]}")
     out.append("RESULT: "+("no unexpected changes" if not bad else f"{bad} UNEXPECTED change(s), do not trust this run"));return out,bad

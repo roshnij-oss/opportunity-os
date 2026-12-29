@@ -13,3 +13,11 @@ Rules the code enforces:
 4. `python pipeline/discover.py --only ID --force`, then `python pipeline/candidates.py list`.
 5. Review: `python pipeline/candidates.py show ID`, open the official page yourself, write a small fill.json (category, official_url, eligibility, mode, cost + anything confirmed), then
    `python pipeline/candidates.py approve ID --by NAME --fill fill.json` (add `--verified` only if you checked every detail) or `... reject ID --by NAME --reason "why"`.
+## Reading a discovery run
+`python pipeline/discover.py` prints one line per source and a summary, and saves the same report in `data/discovery_log.json`. Exit code 0 only means the SCRIPT finished. Check "Source URL actually contacted" to see whether anything was fetched. Outcomes:
+- `skipped_manual`, `skipped_disabled`, `skipped_permission_unreviewed` (not "yes", or no named reviewer), `skipped_permission_denied` (permission "no"), `skipped_not_due`: the source URL was not contacted.
+- `fetch_failed`: the source could not be fetched (network error, HTTP error, or robots.txt refused). The report says whether the source URL was contacted at all.
+- `parse_failed`: the source answered but its content could not be read. Counts as a failed check.
+- `no_new_candidates`: the source answered and was read, but nothing new was found (an empty feed, or only things already known). This is a successful check.
+- `fetched_successfully`: the source answered and at least one new candidate was stored for human review.
+Candidates are never published automatically. `python pipeline/discover.py --only ID` runs one source (an unknown ID is an error).

@@ -60,7 +60,7 @@ class T(unittest.TestCase):
     # check frequency, reliability, manual sources
     def test_not_due_source_is_not_fetched_until_due_or_forced(s):
         d=mk([src()]);HITS.clear();s.go(d);n=HITS["/rss"]
-        s.go(d,now=T0+timedelta(hours=1));s.assertEqual(HITS["/rss"],n);s.assertEqual(rd(d,"discovery_log.json")["results"][0]["result"],"not_due")
+        s.go(d,now=T0+timedelta(hours=1));s.assertEqual(HITS["/rss"],n);s.assertEqual(rd(d,"discovery_log.json")["results"][0]["outcome"],"skipped_not_due")
         s.go(d,now=T0+timedelta(hours=1),force=True);s.assertEqual(HITS["/rss"],n+1)
         s.go(d,now=T0+timedelta(hours=1+21));s.assertEqual(HITS["/rss"],n+2)
     def test_weekly_source_waits_longer(s):

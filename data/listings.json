@@ -52,7 +52,8 @@
    "diploma"
   ],
   "age_min": 13,
-  "benefits": []
+  "benefits": [],
+  "funding_status": "not_applicable"
  },
  {
   "id": "gsoc-2027",
@@ -106,7 +107,8 @@
   ],
   "education_levels": null,
   "age_min": 18,
-  "benefits": []
+  "benefits": [],
+  "funding_status": "unconfirmed"
  },
  {
   "id": "nsp-csss-2026",
@@ -153,6 +155,73 @@
   ],
   "education_levels": null,
   "age_min": null,
-  "benefits": []
+  "benefits": [],
+  "funding_status": "scheme_dependent"
+ },
+ {
+  "id": "nsm-ai-for-science-hackathon-2027-bb4b86",
+  "title": "NSM - AI for Science Hackathon 2027",
+  "category": "Competitions",
+  "organiser": "National Supercomputing Mission (NSM)",
+  "source_name": "National Supercomputing Mission - official announcement",
+  "source_url": "https://nsmindia.in/human-resource-development/nsm-ai-for-science-hackathon-2027/",
+  "description": "An AI/ML project proposal hackathon organised by the National Supercomputing Mission. Participants form teams and submit a project proposal, followed by proof-of-concept development for selected teams. The programme begins on 15 January 2027.",
+  "deadline": "2027-01-04",
+  "country": [
+   "IN"
+  ],
+  "last_verified": "2026-12-28",
+  "verification": "unverified",
+  "verified_by": "person: project-owner (reviewed from candidate bb4b86b377dc)",
+  "needs_review": false,
+  "check": {},
+  "subcategory": "AI and machine learning hackathon",
+  "official_url": "https://nsmindia.in/human-resource-development/nsm-ai-science-hackathon-2027/",
+  "eligibility": [
+   "Currently enrolled science and engineering students",
+   "Research scholars",
+   "Teams of 2–5 members",
+   "Cross-college teams are allowed"
+  ],
+  "mode": "Online, with an in-person final demonstration at C-DAC Pune",
+  "cost": "not_stated",
+  "cost_note": "No participation fee information confirmed. Check the official rules before applying.",
+  "deadline_type": "fixed",
+  "country_scope": "India",
+  "education_levels": [
+   "degree",
+   "research"
+  ],
+  "age_note": "No minimum age confirmed in the information reviewed. Check the official rules.",
+  "funding_note": "Cash prizes are offered to the top three teams. This is not a scholarship.",
+  "rewards_note": "Top three team prizes: Rs 25,000, Rs 15,000 and Rs 10,000. Final-event food and twin-sharing accommodation are covered for up to two team members. Travel and daily allowance are not provided.",
+  "benefits": [
+   {
+    "type": "reward",
+    "text": "Cash prizes of Rs 25,000, Rs 15,000 and Rs 10,000 for the top three teams.",
+    "confirmed": true,
+    "source_url": "https://nsmindia.in/human-resource-development/nsm-ai-science-hackathon-2027/"
+   }
+  ],
+  "notes": "Application deadline is 4 January 2027 at 11:59 PM IST, or when 600 proposals have been received, whichever happens first. Programme begins 15 January. Selected teams must submit a proof of concept by 31 January. The final in-person demonstration at C-DAC Pune is tentatively scheduled between 27 February and 8 March 2027. Food and twin-sharing accommodation are covered for up to two team members. No travel or daily allowance. Verify all conditions against the official announcement before applying.",
+  "documents": [
+   "AI/ML project proposal",
+   "Any supporting material required by the official application rules"
+  ],
+  "skills": [
+   "Artificial intelligence",
+   "Machine learning",
+   "Project development"
+  ],
+  "tasks": [
+   "Read the official eligibility and submission rules|90",
+   "Form a team of 2–5 eligible participants|85",
+   "Prepare and submit the project proposal before the deadline|95",
+   "Develop a proof of concept if selected|60",
+   "Prepare for the final demonstration if shortlisted|30"
+  ],
+  "watch": {
+   "url": "https://nsmindia.in/human-resource-development/nsm-ai-science-hackathon-2027/"
+  }
  }
 ]

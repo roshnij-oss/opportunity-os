@@ -6,7 +6,13 @@ const base=(id,x)=>({id,title:'TEST FIXTURE '+id,category:'Competitions',organis
 const fx=[base('fresh',{check:{result:'ok',last_attempt:ts(0),last_success:ts(0)}}),base('stale',{last_verified:iso(30),check:{result:'ok',last_attempt:ts(0),last_success:ts(0),last_unchanged_at:ts(0)}}),
 base('unreach',{last_verified:iso(2),check:{result:'unreachable',last_attempt:ts(0),last_success:ts(5),error:'FetchError: timed out',failures:2}}),base('review',{needs_review:true}),
 base('proposal',{needs_review:true,proposed:[{field:'deadline',current:iso(-100),proposed:'2099-06-06',source:'https://example.invalid/x',status:'pending_review'}]}),
-base('closed',{deadline:iso(3)}),base('unver',{verification:'unverified'}),base('never',{})];
+base('closed',{deadline:new Date(new Date().setDate(new Date().getDate()-3)).toLocaleDateString('en-CA')}),
+base('unver',{verification:'unverified'}),
+base('never',{}),
+base('upcoming',{opens:iso(-5),deadline:iso(-30)}),
+base('open-now',{opens:iso(0),deadline:iso(-30)}),
+base('closing',{deadline:iso(-3)})
+];
 fs.writeFileSync(path.join(tmp,'fx.json'),JSON.stringify(fx));
 const sh=(a)=>execFileSync(PY,a,{cwd:ROOT,stdio:'pipe'}).toString();
 sh(['build.py','--out',path.join(tmp,'real')]);const AP=path.join(tmp,'approved.json');sh(['tests/make_approved.py',AP]);sh(['build.py','--data',AP,'--out',path.join(tmp,'ap')]);sh(['build.py','--data',path.join(tmp,'fx.json'),'--out',path.join(tmp,'fx')]);
@@ -24,9 +30,20 @@ t=await det('stale');ok('stale: still stale despite fresh unchanged auto-check',
 t=await det('proposal');ok('proposal: suggestion shown, deadline unchanged',t.includes('source suggests a different deadline: 2099-06-06')&&t.includes(`(${iso(-100)}) stays until a person reviews`));
 t=await det('never');ok('never-checked says never run',t.includes('Last automatic attempt: never run')&&t.includes('Last successful automatic check: never'));
 t=await det('fresh');ok('fresh: attempt+success dates',t.includes('Last successful automatic check: '+iso(0))&&t.includes('Last confirmed: '+iso(1)));
-await go(F,'#/discover');await p.selectOption('#st','Closed');ok('closed fixture filter',await p.locator('#list article').count()===1);
+await go(F,'#/discover');
+
+for(const [status,expected] of [
+['Upcoming',1],
+['Open',8],
+['Closing soon',1],
+['Closed',1]
+]){
+ await p.selectOption('#st',status);
+ const count=await p.locator('#list article').count();
+ ok(`${status} status filter`,count===expected,`expected=${expected}, actual=${count}`);
+}
 // ---- compatibility: a listing created by discovery -> human approval must work in every existing feature
-const A='http://localhost:8773/index.html';await go(A,'#/discover');ok('approved listing joins the 3 real ones',await p.locator('#list article').count()===4);
+const A='http://localhost:8773/index.html';await go(A,'#/discover');ok('approved listing joins the 4 real ones',await p.locator('#list article').count()===5);
 await p.fill('#q','approved from candidate');ok('search finds approved listing',await p.locator('#list article').count()===1);
 ok('approved-by-default is shown Unverified',(await p.locator('#list article .row.sp span').nth(1).textContent()).trim().startsWith('Unverified'));
 await p.locator('#list article h3 a').click();await p.waitForTimeout(250);t=await p.textContent('#app');ok('detail: organiser, source and aggregator notice',t.includes('Organiser: Test Org')&&t.includes('Source:')&&t.includes('only lists this'));
@@ -34,7 +51,7 @@ await p.click('button[data-a=save] >> nth=0');await p.click('button:text("Create
 await p.click('button[data-a=track]');await p.selectOption('select[data-a=status]','Preparing');await p.reload();await p.waitForTimeout(250);ok('tracker persists',(await p.inputValue('select[data-a=status]'))==='Preparing');
 await go(A,'#/dashboard');ok('dashboard shows approved listing',(await p.textContent('#app')).includes('TEST FIXTURE approved from candidate'));
 // ---- real data
-await go(U,'#/discover');ok('3 real cards',await p.locator('#list article').count()===3);ok('no fixture/demo text in real build',!(await p.content()).includes('TEST FIXTURE')&&!(await p.content()).includes('Demo listing'));
+await go(U,'#/discover');ok('4 real cards',await p.locator('#list article').count()===4);ok('no fixture/demo text in real build',!(await p.content()).includes('TEST FIXTURE')&&!(await p.content()).includes('Demo listing'));
 await go(F,'#/o/closed');t=await p.textContent('#app');ok('closed: no plan button',(await p.locator('button[data-a=plan]').count())===0&&t.includes('This listing has closed'));await go(U,'#/o/nsp-csss-2026');t=await p.textContent('#app');
 ok('real data: confirmed date, honest never-run',/Last confirmed: \d{4}-\d\d-\d\d/.test(t)&&t.includes('Last automatic attempt: never run'));
 const a=await p.locator('a[target=_blank]').evaluateAll(x=>x.map(e=>e.href+'|'+e.rel));ok('external links https+noopener',a.length>=2&&a.every(x=>x.startsWith('https://')&&x.includes('noopener')));

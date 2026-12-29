@@ -6,6 +6,7 @@ REQ=["id","title","category","organiser","source_name","source_url","official_ur
 CATS={"Competitions","Internships & careers","Education & learning","Government & financial","Travel & exposure","Volunteering & impact","Freebies & benefits","Passions & activities","Student resources"}
 D=r"\d{4}-\d\d-\d\d"
 BEN={"stipend","reward","certificate","freebie","funding","merchandise","discount","credit"}
+FUNDING_STATUSES={"confirmed","scheme_dependent","unconfirmed","not_applicable","unknown"}
 def validate(L):
     seen=set();errs=[]
     for o in L:
@@ -17,6 +18,7 @@ def validate(L):
         if o.get("category") not in CATS:errs.append(f"{i}: unknown category")
         if o.get("verification") not in("verified","unverified"):errs.append(f"{i}: bad verification")
         if o.get("cost") not in("free","paid","not_stated"):errs.append(f"{i}: bad cost")
+        if o.get("funding_status","unknown") not in FUNDING_STATUSES:errs.append(f"{i}: bad funding_status")
         if o.get("deadline_type") not in(None,"fixed","rolling","unknown"):errs.append(f"{i}: deadline_type must be fixed/rolling/unknown")
         if o.get("deadline_type")=="fixed" and not o.get("deadline"):errs.append(f"{i}: fixed deadline_type needs a deadline")
         if o.get("deadline") and o.get("deadline_type") not in(None,"fixed"):errs.append(f"{i}: a deadline date needs deadline_type fixed")

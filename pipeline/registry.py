@@ -33,7 +33,14 @@ def validate_sources(S):
         if i in seen:errs.append(f"{i}: duplicate id")
         seen.add(i)
     return errs
-def runnable(s):return s.get("method")!="manual" and bool(s.get("enabled")) and s.get("automation_permitted")=="yes" and bool(s.get("terms_reviewed_by"))
+def skip_reason(s):
+    """Why a source will NOT be fetched, or None if it is eligible. One reason, checked in this order."""
+    if s.get("method")=="manual":return "skipped_manual"
+    if not s.get("enabled"):return "skipped_disabled"
+    if s.get("automation_permitted")=="no":return "skipped_permission_denied"
+    if s.get("automation_permitted")!="yes" or not s.get("terms_reviewed_by"):return "skipped_permission_unreviewed"
+    return None
+def runnable(s):return skip_reason(s) is None
 def health(s):
     st=s.get("status",{})
     if s.get("method")=="manual":return "manual_only"
@@ -47,4 +54,4 @@ def due(s,nd,force=False):
     return (nd-datetime.fromisoformat(la)).total_seconds()/3600>=FREQ[s["check_frequency"]]*24-4  # 4h slack for scheduler jitter
 def describe(s):
     st=s.get("status",{});c=st.get("checks",0)
-    return {"id":s["id"],"name":s["name"],"categories":", ".join(s["categories"]),"coverage":", ".join(s["country"])+" (India: "+s["india_eligibility"]+")","method":s["method"]+("/"+s["parser"] if s.get("parser") else ""),"check":s["check_frequency"],"terms":s["automation_permitted"],"health":health(s),"last_success":(st.get("last_success") or "never")[:10],"reliability":f"{st.get('ok_count',0)}/{c} ok" if c else "no checks yet"}
+    return {"id":s["id"],"name":s["name"],"categories":", ".join(s["categories"]),"coverage":", ".join(s["country"])+" (India: "+s["india_eligibility"]+")","method":s["method"]+("/"+s["parser"] if s.get("parser") else ""),"check":s["check_frequency"],"terms":s["automation_permitted"],"health":health(s),"last_success":(st.get("last_success") or "never")[:10],"reliability":f"{st.get('ok_count',0)}/{c} ok" if c else "no checks yet","last_outcome":st.get("last_outcome","never run")}

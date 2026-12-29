@@ -1,1 +1,31 @@
-[]
+[
+ {
+  "id": "bb4b86b377dc",
+  "title": "NSM - AI for Science Hackathon 2027",
+  "link": "https://nsmindia.in/human-resource-development/nsm-ai-for-science-hackathon-2027/",
+  "description": "National Supercomputing Mission hackathon for currently enrolled science and engineering students and research scholars. Teams of 2-5 submit an AI/ML project proposal. Deadline: 4 January 2027, 11:59 PM IST, or when 600 proposals are received, whichever comes first. Starts 15 January 2027. Prizes: Rs 25,000, Rs 15,000 and Rs 10,000 for the top three teams. Final demonstration is in person at C-DAC Pune. Check official rules for selection and travel conditions.",
+  "deadline": "2027-01-04",
+  "deadline_unparsed": false,
+  "published": "",
+  "source_id": "manual-nsm-ai-science-2027",
+  "source_name": "National Supercomputing Mission - official announcement",
+  "organisation": "National Supercomputing Mission (NSM)",
+  "category": "Competitions",
+  "country": [
+   "IN"
+  ],
+  "found_at": "2026-12-28T15:49:47+00:00",
+  "missing": [],
+  "duplicate_of": null,
+  "similarity": null,
+  "status": "approved",
+  "hash": "5323818c9a8bcb8cd8b1ec0fb86b90d575332b9c",
+  "last_seen": "2026-12-28T15:49:47+00:00",
+  "review": {
+   "by": "project-owner",
+   "at": "2026-12-28T16:16:27+00:00",
+   "verified": false
+  },
+  "listing_id": "nsm-ai-for-science-hackathon-2027-bb4b86"
+ }
+]
