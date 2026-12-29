@@ -11,3 +11,9 @@
 {"at": "2026-12-29T17:13:22+00:00", "event": "check_ok_unchanged", "id": "nsp-csss-2026"}
 {"at": "2026-12-29T17:13:22+00:00", "event": "check_failed", "id": "nsm-ai-for-science-hackathon-2027-bb4b86", "error": "URLError: <urlopen error timed out>"}
 {"at": "2026-12-29T17:13:59+00:00", "event": "discovery_run", "id": null, "sources_registered": 5, "sources_in_this_run": 5, "eligible_to_run": 0, "due_this_run": 0, "source_url_requested": 0, "fetch_succeeded": 0, "fetch_failed": 0, "parse_failed": 0, "fetched_with_new_candidates": 0, "fetched_zero_new_candidates": 0, "new_candidates": 0, "skipped": {"skipped_manual": 4, "skipped_disabled": 1, "skipped_permission_unreviewed": 0, "skipped_permission_denied": 0, "skipped_not_due": 0}}
+{"at": "2026-12-29T17:22:52+00:00", "event": "content_changed", "id": "github-student-pack", "url": "https://education.github.com/pack"}
+{"at": "2026-12-29T17:22:52+00:00", "event": "check_ok_unchanged", "id": "gsoc-2027"}
+{"at": "2026-12-29T17:22:52+00:00", "event": "check_ok_unchanged", "id": "nsp-csss-2026"}
+{"at": "2026-12-29T17:22:52+00:00", "event": "check_failed", "id": "nsm-ai-for-science-hackathon-2027-bb4b86", "error": "URLError: <urlopen error timed out>"}
+{"at": "2026-12-29T17:22:52+00:00", "event": "needs_review_set", "id": "nsm-ai-for-science-hackathon-2027-bb4b86", "reason": "3 consecutive failed checks"}
+{"at": "2026-12-29T17:23:30+00:00", "event": "discovery_run", "id": null, "sources_registered": 5, "sources_in_this_run": 5, "eligible_to_run": 0, "due_this_run": 0, "source_url_requested": 0, "fetch_succeeded": 0, "fetch_failed": 0, "parse_failed": 0, "fetched_with_new_candidates": 0, "fetched_zero_new_candidates": 0, "new_candidates": 0, "skipped": {"skipped_manual": 4, "skipped_disabled": 1, "skipped_permission_unreviewed": 0, "skipped_permission_denied": 0, "skipped_not_due": 0}}

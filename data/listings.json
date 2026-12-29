@@ -42,13 +42,13 @@
    "url": "https://education.github.com/pack"
   },
   "check": {
-   "last_attempt": "2026-12-29T17:13:22+00:00",
+   "last_attempt": "2026-12-29T17:22:52+00:00",
    "result": "ok",
-   "last_success": "2026-12-29T17:13:22+00:00",
+   "last_success": "2026-12-29T17:22:52+00:00",
    "failures": 0,
    "error": null,
-   "content_hash": "d20c8ec89ba74a95677844930d1ff1925cf839950d9c8834661406ddba2b5eb1",
-   "changed_at": "2026-12-29T17:13:22+00:00"
+   "content_hash": "78b5ccbfc9797dd4c45f7ee50d7ff6dc5e45eb25f37c4f34054aa602e6b50525",
+   "changed_at": "2026-12-29T17:22:52+00:00"
   },
   "verified_by": "manual research of official pages on 2026-12-22 (the owner should re-check before relying on it)",
   "deadline_type": "unknown",
@@ -108,13 +108,13 @@
    "url": "https://developers.google.com/open-source/gsoc/timeline"
   },
   "check": {
-   "last_attempt": "2026-12-29T17:13:22+00:00",
+   "last_attempt": "2026-12-29T17:22:52+00:00",
    "result": "ok",
-   "last_success": "2026-12-29T17:13:22+00:00",
+   "last_success": "2026-12-29T17:22:52+00:00",
    "failures": 0,
    "error": null,
    "content_hash": "bfd07edd557474549b5ccc7da47819a9d1132903d6fe6e2c6aa1098fcec04989",
-   "last_unchanged_at": "2026-12-29T17:13:22+00:00"
+   "last_unchanged_at": "2026-12-29T17:22:52+00:00"
   },
   "verified_by": "assistant-assisted re-check of the GSoC timeline page on 2026-12-26 (dates only; eligibility and stipend rules were not re-checked). The owner should re-check before relying on it.",
   "deadline_type": "fixed",
@@ -164,13 +164,13 @@
    "url": "https://scholarships.gov.in/ViewMoreAnnouncement"
   },
   "check": {
-   "last_attempt": "2026-12-29T17:13:22+00:00",
+   "last_attempt": "2026-12-29T17:22:52+00:00",
    "result": "ok",
-   "last_success": "2026-12-29T17:13:22+00:00",
+   "last_success": "2026-12-29T17:22:52+00:00",
    "failures": 0,
    "error": null,
    "content_hash": "9ab31a01ea6aae4baf43dce35e27cad254a2d14515b9ccb75dfc710c28f9faec",
-   "last_unchanged_at": "2026-12-29T17:13:22+00:00"
+   "last_unchanged_at": "2026-12-29T17:22:52+00:00"
   },
   "verified_by": "assistant-assisted re-check of the NSP student announcements page on 2026-12-26 (deadline, OTR, Common Service Centre fee). The owner should re-check before relying on it.",
   "deadline_type": "fixed",
@@ -197,12 +197,12 @@
   "last_verified": "2026-12-28",
   "verification": "unverified",
   "verified_by": "person: project-owner (reviewed from candidate bb4b86b377dc)",
-  "needs_review": false,
+  "needs_review": true,
   "check": {
-   "last_attempt": "2026-12-29T17:13:22+00:00",
+   "last_attempt": "2026-12-29T17:22:52+00:00",
    "result": "unreachable",
    "error": "URLError: <urlopen error timed out>",
-   "failures": 2
+   "failures": 3
   },
   "subcategory": "AI and machine learning hackathon",
   "official_url": "https://nsmindia.in/human-resource-development/nsm-ai-science-hackathon-2027/",
